@@ -22,7 +22,6 @@
   --white: #FFFFFF;
   --black: #000000;
 
-  --font-wide: 'Unbounded', system-ui, -apple-system, sans-serif;
   --font-poster: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
   --font-body: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
 
@@ -103,9 +102,10 @@ input {
   color: var(--ink);
   border: var(--border-ink);
   border-radius: 10px;
-  font-family: var(--font-wide);
-  font-size: 0.78rem;
+  font-family: var(--font-poster);
+  font-size: 1.04rem;
   font-weight: 800;
+  letter-spacing: 0.05em;
   text-decoration: none;
   box-shadow: var(--shadow-pop-sm);
 }
@@ -184,13 +184,13 @@ h1[tabindex="-1"]:focus-visible {
   align-items: center;
   justify-content: center;
   min-block-size: 38px;
-  min-inline-size: 56px;
-  padding: 5px 14px;
+  min-inline-size: 64px;
+  padding: 6px 18px;
   text-decoration: none;
-  font-family: var(--font-wide);
-  font-size: clamp(0.66rem, 0.92vw, 0.78rem);
+  font-family: var(--font-poster);
+  font-size: 1.08rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--ink);
   background: rgba(255, 255, 255, 0.45);
@@ -1276,14 +1276,14 @@ main {
 }
 
 .europa-strip-badge {
-  padding: 4px 12px;
+  padding: 3px 12px;
   background: var(--ink);
   color: var(--poster-lime);
   border-radius: var(--radius-pill);
-  font-family: var(--font-wide);
-  font-size: 0.66rem;
+  font-family: var(--font-poster);
+  font-size: 0.96rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
 }
 
 .europa-pills-grid {
@@ -2203,8 +2203,8 @@ dialog[open]::backdrop {
   }
 
   .nav-link {
-    font-size: 0.68rem;
-    padding: 6px 12px;
+    font-size: 1.02rem;
+    padding: 6px 16px;
   }
 
   .tour-workspace {

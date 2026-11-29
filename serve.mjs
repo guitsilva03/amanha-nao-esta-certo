@@ -6,6 +6,7 @@ import {
   getCityLiveAvailability,
   refreshAllLiveAvailability,
   getCachedAvailabilitySnapshot,
+  closeSeatsioBrowser,
 } from './lib/availability.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -110,3 +111,11 @@ server.listen(PORT, '127.0.0.1', () => {
     refreshAllLiveAvailability({ force: true }).catch(() => {});
   }, AUTO_REFRESH_MS);
 });
+
+for (const sig of ['SIGINT', 'SIGTERM']) {
+  process.on(sig, () => {
+    closeSeatsioBrowser()
+      .catch(() => {})
+      .finally(() => process.exit(0));
+  });
+}

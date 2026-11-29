@@ -41,7 +41,10 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
-  background-color: var(--cream);
+  overscroll-behavior: none;
+  /* evitar faixas brancas no overscroll do ios safari: azul no topo, preto no fundo */
+  background: linear-gradient(180deg, #1B8CD8 0%, #1B8CD8 45%, #000000 55%, #000000 100%);
+  background-color: #000000;
   color: var(--ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -58,6 +61,7 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overscroll-behavior: none;
   background-color: var(--cream);
   color: var(--ink);
   font-size: 1.06rem;

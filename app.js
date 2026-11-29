@@ -635,15 +635,85 @@ function createFluidMapCamera() {
     }
   });
 
-  // eventos de pointer para arrastar o mapa com inercia e pinch zoom com 2 dedos
+  // eventos de pointer para arrastar o mapa com inercia e touch nativo para pinch zoom a partir de 1.0x
   let lastClientX = 0;
   let lastClientY = 0;
+  let touchPinchActive = false;
+
+  dom.mapViewport.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        touchPinchActive = true;
+        cam.isDragging = false;
+        cam.pointers.clear();
+        dom.mapViewport.classList.remove('is-dragging');
+        const [t1, t2] = [e.touches[0], e.touches[1]];
+        cam.lastPinchDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+        cam.lastMidX = (t1.clientX + t2.clientX) / 2;
+        cam.lastMidY = (t1.clientY + t2.clientY) / 2;
+        wake();
+      }
+    },
+    { passive: false }
+  );
+
+  dom.mapViewport.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        touchPinchActive = true;
+        const [t1, t2] = [e.touches[0], e.touches[1]];
+        const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+        const midX = (t1.clientX + t2.clientX) / 2;
+        const midY = (t1.clientY + t2.clientY) / 2;
+
+        if (cam.lastPinchDist > 4) {
+          zoomAtClientPoint(cam.tz * (dist / cam.lastPinchDist), midX, midY);
+
+          const totalScale = cam.fitScale * cam.tz;
+          const panNext = clampCamera(
+            cam.tx - (midX - cam.lastMidX) / totalScale,
+            cam.ty - (midY - cam.lastMidY) / totalScale,
+            cam.tz
+          );
+          cam.tx = panNext.cx;
+          cam.ty = panNext.cy;
+        }
+
+        cam.lastPinchDist = dist;
+        cam.lastMidX = midX;
+        cam.lastMidY = midY;
+        wake();
+      }
+    },
+    { passive: false }
+  );
+
+  function endTouchPinch(e) {
+    if (e.touches.length < 2) {
+      touchPinchActive = false;
+      cam.lastPinchDist = 0;
+      if (e.touches.length === 1) {
+        lastClientX = e.touches[0].clientX;
+        lastClientY = e.touches[0].clientY;
+      }
+    }
+  }
+
+  dom.mapViewport.addEventListener('touchend', endTouchPinch, { passive: true });
+  dom.mapViewport.addEventListener('touchcancel', endTouchPinch, { passive: true });
+  // evitar zoom da pagina no safari ios durante o pinch no mapa
+  dom.mapViewport.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
 
   dom.mapViewport.addEventListener('pointerdown', (e) => {
+    if (touchPinchActive) return;
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     if (e.target.closest('button.map-pin')) return;
-    // no telemovel a 1.0x deixar o scroll vertical da pagina funcionar normalmente
-    if (e.pointerType === 'touch' && cam.tz <= 1.02 && cam.pointers.size === 0) return;
+    // no telemovel a 1.0x deixar o scroll vertical com 1 dedo funcionar (pinch com 2 dedos trata-se acima)
+    if (e.pointerType === 'touch' && cam.tz <= 1.02) return;
 
     cam.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     dom.mapViewport.setPointerCapture(e.pointerId);
@@ -655,46 +725,15 @@ function createFluidMapCamera() {
       lastClientX = e.clientX;
       lastClientY = e.clientY;
       dom.mapViewport.classList.add('is-dragging');
-    } else if (cam.pointers.size === 2) {
-      const [p1, p2] = Array.from(cam.pointers.values());
-      cam.lastPinchDist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
-      cam.lastMidX = (p1.x + p2.x) / 2;
-      cam.lastMidY = (p1.y + p2.y) / 2;
     }
     wake();
   });
 
   dom.mapViewport.addEventListener('pointermove', (e) => {
-    if (!cam.pointers.has(e.pointerId)) return;
+    if (touchPinchActive || !cam.pointers.has(e.pointerId)) return;
     cam.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-    if (cam.pointers.size === 2) {
-      const [p1, p2] = Array.from(cam.pointers.values());
-      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
-      const midX = (p1.x + p2.x) / 2;
-      const midY = (p1.y + p2.y) / 2;
-
-      if (cam.lastPinchDist > 4) {
-        zoomAtClientPoint(cam.tz * (dist / cam.lastPinchDist), midX, midY);
-      }
-
-      const totalScale = cam.fitScale * cam.tz;
-      const panNext = clampCamera(
-        cam.tx - (midX - cam.lastMidX) / totalScale,
-        cam.ty - (midY - cam.lastMidY) / totalScale,
-        cam.tz
-      );
-      cam.tx = panNext.cx;
-      cam.ty = panNext.cy;
-
-      cam.lastPinchDist = dist;
-      cam.lastMidX = midX;
-      cam.lastMidY = midY;
-      wake();
-      return;
-    }
-
-    if (cam.isDragging) {
+    if (cam.isDragging && cam.pointers.size === 1) {
       const dx = e.clientX - lastClientX;
       const dy = e.clientY - lastClientY;
       lastClientX = e.clientX;
@@ -718,13 +757,7 @@ function createFluidMapCamera() {
     if (!cam.pointers.has(e.pointerId)) return;
     cam.pointers.delete(e.pointerId);
 
-    if (cam.pointers.size < 2) cam.lastPinchDist = 0;
-
-    if (cam.pointers.size === 1) {
-      const [remaining] = Array.from(cam.pointers.values());
-      lastClientX = remaining.x;
-      lastClientY = remaining.y;
-    } else if (cam.pointers.size === 0) {
+    if (cam.pointers.size === 0) {
       cam.isDragging = false;
       dom.mapViewport.classList.remove('is-dragging');
       wake();

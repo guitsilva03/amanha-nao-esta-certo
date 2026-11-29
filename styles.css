@@ -1269,7 +1269,7 @@ main {
   inline-size: 100%;
   block-size: 100%;
   min-inline-size: 0;
-  min-block-size: 62px;
+  min-block-size: 68px;
   padding: 9px 11px;
   display: flex;
   flex-direction: column;
@@ -1333,7 +1333,7 @@ main {
   inline-size: 100%;
   min-inline-size: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 6px;
   font-size: 0.9rem;
@@ -1341,9 +1341,24 @@ main {
   color: var(--ink-soft);
 }
 
+.intl-datetime {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
 .intl-date {
   white-space: nowrap;
   line-height: 1;
+}
+
+.intl-time {
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--muted);
 }
 
 .intl-buy-tag,

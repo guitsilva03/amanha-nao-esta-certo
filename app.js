@@ -868,6 +868,7 @@ function renderMapPins() {
     const sessionWord = city.sessions.length === 1 ? 'sessão' : 'sessões';
 
     if (city.region === 'international') {
+      const firstTime = city.sessions[0]?.time || '';
       const li = document.createElement('li');
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -875,7 +876,7 @@ function renderMapPins() {
       btn.dataset.cityId = city.id;
       btn.setAttribute(
         'aria-label',
-        `${city.name} (${city.district}) — ${shortDates}. Ver sala e comprar bilhetes`
+        `${city.name} (${city.district}) — ${shortDates}${firstTime ? ` às ${firstTime}` : ''}. Ver sala e comprar bilhetes`
       );
 
       const statusChip =
@@ -889,7 +890,10 @@ function renderMapPins() {
           <span class="intl-country">${city.countryCode || ''}</span>
         </span>
         <span class="intl-bottom-line">
-          <span class="intl-date">${shortDates}</span>
+          <span class="intl-datetime">
+            <span class="intl-date">${shortDates}</span>
+            ${firstTime ? `<span class="intl-time">${firstTime}</span>` : ''}
+          </span>
           ${statusChip}
         </span>
       `;

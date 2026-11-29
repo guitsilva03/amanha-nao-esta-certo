@@ -1,0 +1,11 @@
+{
+  "name": "pedro-teixeira-da-mota-tour",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site da tour Amanhã Não Está Certo de Pedro Teixeira da Mota com mapa interativo de Portugal",
+  "type": "module",
+  "scripts": {
+    "dev": "node serve.mjs",
+    "update-availability": "node scripts/generate-availability.mjs"
+  }
+}

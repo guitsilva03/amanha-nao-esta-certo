@@ -1,0 +1,906 @@
+{
+  "checkedAt": "2026-11-29T02:45:53.538Z",
+  "ttlMs": 300000,
+  "cities": {
+    "lisboa": {
+      "cityId": "lisboa",
+      "checkedAt": "2026-11-29T02:45:29.021Z",
+      "sessions": [
+        {
+          "sessionId": "lis-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": null,
+          "seatsExact": false,
+          "priceRange": "20,00€ – 37,00€",
+          "zones": [],
+          "note": null
+        },
+        {
+          "sessionId": "lis-2",
+          "live": true,
+          "status": "available",
+          "seatsCount": null,
+          "seatsExact": false,
+          "priceRange": "20,00€ – 37,00€",
+          "zones": [],
+          "note": null
+        }
+      ]
+    },
+    "porto": {
+      "cityId": "porto",
+      "checkedAt": "2026-11-29T02:45:29.031Z",
+      "sessions": [
+        {
+          "sessionId": "prt-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": null,
+          "seatsExact": false,
+          "priceRange": "18,00€ – 32,00€",
+          "zones": [],
+          "note": null
+        },
+        {
+          "sessionId": "prt-2",
+          "live": true,
+          "status": "available",
+          "seatsCount": null,
+          "seatsExact": false,
+          "priceRange": "18,00€ – 32,00€",
+          "zones": [],
+          "note": null
+        },
+        {
+          "sessionId": "prt-3",
+          "live": true,
+          "status": "available",
+          "seatsCount": null,
+          "seatsExact": false,
+          "priceRange": "18,00€ – 32,00€",
+          "zones": [],
+          "note": null
+        }
+      ]
+    },
+    "paredes": {
+      "cityId": "paredes",
+      "checkedAt": "2026-11-29T02:45:29.159Z",
+      "sessions": [
+        {
+          "sessionId": "par-1",
+          "live": true,
+          "status": "soldout",
+          "seatsCount": 0,
+          "seatsExact": true,
+          "zones": [],
+          "priceRange": null,
+          "note": "Sessão esgotada na BOL."
+        }
+      ]
+    },
+    "vf-xira": {
+      "cityId": "vf-xira",
+      "checkedAt": "2026-11-29T02:45:29.174Z",
+      "sessions": [
+        {
+          "sessionId": "vfx-1",
+          "live": true,
+          "status": "soldout",
+          "seatsCount": 0,
+          "seatsExact": true,
+          "zones": [],
+          "priceRange": null,
+          "note": "Sessão esgotada na BOL."
+        }
+      ]
+    },
+    "peso-da-regua": {
+      "cityId": "peso-da-regua",
+      "checkedAt": "2026-11-29T02:45:29.175Z",
+      "sessions": [
+        {
+          "sessionId": "reg-1",
+          "live": true,
+          "status": "soldout",
+          "seatsCount": 0,
+          "seatsExact": true,
+          "zones": [],
+          "priceRange": null,
+          "note": "Sessão esgotada na BOL."
+        }
+      ]
+    },
+    "lousa": {
+      "cityId": "lousa",
+      "checkedAt": "2026-11-29T02:45:29.257Z",
+      "sessions": [
+        {
+          "sessionId": "lou-1",
+          "live": true,
+          "status": "soldout",
+          "seatsCount": 0,
+          "seatsExact": true,
+          "zones": [],
+          "priceRange": null,
+          "note": "Sessão esgotada na BOL."
+        }
+      ]
+    },
+    "alcochete": {
+      "cityId": "alcochete",
+      "checkedAt": "2026-11-29T02:45:29.323Z",
+      "sessions": [
+        {
+          "sessionId": "alc-1",
+          "live": true,
+          "status": "soldout",
+          "seatsCount": null,
+          "seatsExact": false,
+          "zones": [],
+          "priceRange": null,
+          "note": "Consultar disponibilidade na Ticketline."
+        },
+        {
+          "sessionId": "alc-2",
+          "live": true,
+          "status": "soldout",
+          "seatsCount": null,
+          "seatsExact": false,
+          "zones": [],
+          "priceRange": null,
+          "note": "Consultar disponibilidade na Ticketline."
+        }
+      ]
+    },
+    "vale-de-cambra": {
+      "cityId": "vale-de-cambra",
+      "checkedAt": "2026-11-29T02:45:29.359Z",
+      "sessions": [
+        {
+          "sessionId": "vdc-1",
+          "live": true,
+          "status": "soldout",
+          "seatsCount": 0,
+          "seatsExact": true,
+          "zones": [],
+          "priceRange": null,
+          "note": "Sessão esgotada na BOL."
+        }
+      ]
+    },
+    "caldas-da-rainha": {
+      "cityId": "caldas-da-rainha",
+      "checkedAt": "2026-11-29T02:45:29.380Z",
+      "sessions": [
+        {
+          "sessionId": "cdr-1",
+          "live": true,
+          "status": "soldout",
+          "seatsCount": 0,
+          "seatsExact": true,
+          "zones": [],
+          "priceRange": null,
+          "note": "Sessão esgotada na BOL."
+        }
+      ]
+    },
+    "guimaraes": {
+      "cityId": "guimaraes",
+      "checkedAt": "2026-11-29T02:45:29.463Z",
+      "sessions": [
+        {
+          "sessionId": "gui-1",
+          "live": true,
+          "status": "soldout",
+          "seatsCount": null,
+          "seatsExact": false,
+          "zones": [],
+          "priceRange": null,
+          "note": "Consultar disponibilidade na Ticketline."
+        },
+        {
+          "sessionId": "gui-2",
+          "live": true,
+          "status": "soldout",
+          "seatsCount": null,
+          "seatsExact": false,
+          "zones": [],
+          "priceRange": null,
+          "note": "Consultar disponibilidade na Ticketline."
+        }
+      ]
+    },
+    "agueda": {
+      "cityId": "agueda",
+      "checkedAt": "2026-11-29T02:45:29.642Z",
+      "sessions": [
+        {
+          "sessionId": "agu-1",
+          "live": true,
+          "status": "soldout",
+          "seatsCount": 0,
+          "seatsExact": true,
+          "zones": [],
+          "priceRange": null,
+          "note": "Sessão esgotada na BOL."
+        }
+      ]
+    },
+    "leiria": {
+      "cityId": "leiria",
+      "checkedAt": "2026-11-29T02:45:29.737Z",
+      "sessions": [
+        {
+          "sessionId": "lei-1",
+          "live": true,
+          "status": "soldout",
+          "seatsCount": 0,
+          "seatsExact": true,
+          "priceRange": "16,00€ – 22,00€",
+          "zones": [],
+          "note": "Sessão esgotada no Teatro José Lúcio da Silva."
+        },
+        {
+          "sessionId": "lei-2",
+          "live": true,
+          "status": "available",
+          "seatsCount": null,
+          "seatsExact": false,
+          "priceRange": "16,00€ – 22,00€",
+          "zones": [],
+          "note": "Lugares individuais disponíveis diretamente no mapa do teatro."
+        }
+      ]
+    },
+    "funchal": {
+      "cityId": "funchal",
+      "checkedAt": "2026-11-29T02:45:29.860Z",
+      "sessions": [
+        {
+          "sessionId": "fun-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": null,
+          "seatsMin": 17,
+          "seatsExact": false,
+          "priceRange": "25,00€ – 28,00€",
+          "zones": [
+            {
+              "name": "Plateia Lateral",
+              "price": "25,00€",
+              "seats": 2,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "Plateia Central",
+              "price": "28,00€",
+              "seats": 15,
+              "seatsExact": false,
+              "status": "available"
+            }
+          ],
+          "note": "A 3cket mostra stock exato abaixo de 15 lugares por zona."
+        },
+        {
+          "sessionId": "fun-2",
+          "live": true,
+          "status": "available",
+          "seatsCount": null,
+          "seatsMin": 30,
+          "seatsExact": false,
+          "priceRange": "25,00€ – 28,00€",
+          "zones": [
+            {
+              "name": "Plateia Lateral",
+              "price": "25,00€",
+              "seats": 15,
+              "seatsExact": false,
+              "status": "available"
+            },
+            {
+              "name": "Plateia Central",
+              "price": "28,00€",
+              "seats": 15,
+              "seatsExact": false,
+              "status": "available"
+            }
+          ],
+          "note": "A 3cket mostra stock exato abaixo de 15 lugares por zona."
+        }
+      ]
+    },
+    "torres-novas": {
+      "cityId": "torres-novas",
+      "checkedAt": "2026-11-29T02:45:34.534Z",
+      "sessions": [
+        {
+          "sessionId": "tnv-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": 32,
+          "seatsMin": null,
+          "seatsExact": true,
+          "totalCapacity": 587,
+          "priceRange": "18,00€ – 20,00€",
+          "zones": [
+            {
+              "name": "Plateia",
+              "price": "18,00€",
+              "seats": 11,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "Plateia Alta",
+              "price": "20,00€",
+              "seats": 2,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "Balcão",
+              "price": "20,00€",
+              "seats": 11,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "Camarotes",
+              "price": "18,00€",
+              "seats": 8,
+              "seatsExact": true,
+              "status": "available"
+            }
+          ],
+          "note": null
+        }
+      ]
+    },
+    "ourem": {
+      "cityId": "ourem",
+      "checkedAt": "2026-11-29T02:45:35.141Z",
+      "sessions": [
+        {
+          "sessionId": "our-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": 2,
+          "seatsMin": null,
+          "seatsExact": true,
+          "totalCapacity": 279,
+          "priceRange": "20,00€ – 22,00€",
+          "zones": [
+            {
+              "name": "Plateia 2",
+              "price": "20,00€",
+              "seats": 2,
+              "seatsExact": true,
+              "status": "available"
+            }
+          ],
+          "note": null
+        }
+      ]
+    },
+    "londres": {
+      "cityId": "londres",
+      "checkedAt": "2026-11-29T02:45:35.453Z",
+      "sessions": [
+        {
+          "sessionId": "lon-1",
+          "live": true,
+          "status": "soldout",
+          "seatsCount": 0,
+          "seatsExact": true,
+          "priceRange": "Desde £27,00",
+          "zones": [],
+          "note": null
+        }
+      ]
+    },
+    "figueira-da-foz": {
+      "cityId": "figueira-da-foz",
+      "checkedAt": "2026-11-29T02:45:35.754Z",
+      "sessions": [
+        {
+          "sessionId": "fdf-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": 9,
+          "seatsExact": true,
+          "priceRange": "21,48€ – 23,62€",
+          "zones": [
+            {
+              "name": "1ª Plateia",
+              "price": "23,62€",
+              "seats": 9,
+              "seatsExact": true,
+              "status": "available"
+            }
+          ],
+          "note": null
+        }
+      ]
+    },
+    "differdange": {
+      "cityId": "differdange",
+      "checkedAt": "2026-11-29T02:45:36.075Z",
+      "sessions": [
+        {
+          "sessionId": "dif-1",
+          "live": true,
+          "status": "soldout",
+          "seatsCount": 0,
+          "seatsExact": true,
+          "priceRange": null,
+          "zones": [],
+          "note": null
+        }
+      ]
+    },
+    "sm-feira": {
+      "cityId": "sm-feira",
+      "checkedAt": "2026-11-29T02:45:40.304Z",
+      "sessions": [
+        {
+          "sessionId": "smf-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": 423,
+          "seatsMin": null,
+          "seatsExact": true,
+          "totalCapacity": 1392,
+          "priceRange": "20,00€ – 22,00€",
+          "zones": [
+            {
+              "name": "1ª Plateia Central",
+              "price": "22,00€",
+              "seats": 2,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "1ª Plateia Lateral",
+              "price": "22,00€",
+              "seats": 85,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "2ª Plateia Central",
+              "price": "20,00€",
+              "seats": 52,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "2ª Plateia Lateral",
+              "price": "20,00€",
+              "seats": 284,
+              "seatsExact": true,
+              "status": "available"
+            }
+          ],
+          "note": null
+        }
+      ]
+    },
+    "faro": {
+      "cityId": "faro",
+      "checkedAt": "2026-11-29T02:45:41.141Z",
+      "sessions": [
+        {
+          "sessionId": "far-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": 332,
+          "seatsMin": null,
+          "seatsExact": true,
+          "totalCapacity": 770,
+          "priceRange": "20,00€ – 22,00€",
+          "zones": [
+            {
+              "name": "1ª Plateia",
+              "price": "22,00€",
+              "seats": 71,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "2ª Plateia",
+              "price": "20,00€",
+              "seats": 261,
+              "seatsExact": true,
+              "status": "available"
+            }
+          ],
+          "note": null
+        },
+        {
+          "sessionId": "far-2",
+          "live": true,
+          "status": "available",
+          "seatsCount": 7,
+          "seatsMin": null,
+          "seatsExact": true,
+          "totalCapacity": 770,
+          "priceRange": "20,00€ – 22,00€",
+          "zones": [
+            {
+              "name": "1ª Plateia",
+              "price": "22,00€",
+              "seats": 1,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "2ª Plateia",
+              "price": "20,00€",
+              "seats": 6,
+              "seatsExact": true,
+              "status": "available"
+            }
+          ],
+          "note": null
+        }
+      ]
+    },
+    "braga": {
+      "cityId": "braga",
+      "checkedAt": "2026-11-29T02:45:41.406Z",
+      "sessions": [
+        {
+          "sessionId": "bra-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": 10,
+          "seatsExact": true,
+          "priceRange": "19,33€ – 23,62€",
+          "zones": [
+            {
+              "name": "2ª Plateia",
+              "price": "21,48€",
+              "seats": 10,
+              "seatsExact": true,
+              "status": "available"
+            }
+          ],
+          "note": null
+        }
+      ]
+    },
+    "paris": {
+      "cityId": "paris",
+      "checkedAt": "2026-11-29T02:45:41.543Z",
+      "sessions": [
+        {
+          "sessionId": "prs-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": null,
+          "seatsMin": 45,
+          "seatsExact": false,
+          "priceRange": "29,40€",
+          "zones": [
+            {
+              "name": "1ª Plateia",
+              "price": "29,40€",
+              "seats": 15,
+              "seatsExact": false,
+              "status": "available"
+            },
+            {
+              "name": "2ª Plateia",
+              "price": "29,40€",
+              "seats": 15,
+              "seatsExact": false,
+              "status": "available"
+            },
+            {
+              "name": "Laterais",
+              "price": "29,40€",
+              "seats": 15,
+              "seatsExact": false,
+              "status": "available"
+            }
+          ],
+          "note": "A 3cket mostra stock exato abaixo de 15 lugares por zona."
+        }
+      ]
+    },
+    "castelo-branco": {
+      "cityId": "castelo-branco",
+      "checkedAt": "2026-11-29T02:45:41.624Z",
+      "sessions": [
+        {
+          "sessionId": "cbr-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": 7,
+          "seatsExact": true,
+          "priceRange": "19,33€ – 23,62€",
+          "zones": [
+            {
+              "name": "Camarote 7",
+              "price": "19,33€",
+              "seats": 2,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "Mobilidade Reduzida",
+              "price": "23,62€",
+              "seats": 5,
+              "seatsExact": true,
+              "status": "available"
+            }
+          ],
+          "note": null
+        }
+      ]
+    },
+    "genebra": {
+      "cityId": "genebra",
+      "checkedAt": "2026-11-29T02:45:41.673Z",
+      "sessions": [
+        {
+          "sessionId": "gen-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": null,
+          "seatsExact": false,
+          "priceRange": "29 CHF – 49 CHF",
+          "zones": [],
+          "note": "Bilhetes em stock na Ticketino (sem número exato público)."
+        }
+      ]
+    },
+    "coimbra": {
+      "cityId": "coimbra",
+      "checkedAt": "2026-11-29T02:45:47.954Z",
+      "sessions": [
+        {
+          "sessionId": "coi-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": 16,
+          "seatsMin": null,
+          "seatsExact": true,
+          "totalCapacity": 768,
+          "priceRange": "20,00€ – 22,00€",
+          "zones": [
+            {
+              "name": "Plateia",
+              "price": "20,00€",
+              "seats": 5,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "Balcão",
+              "price": "20,00€",
+              "seats": 11,
+              "seatsExact": true,
+              "status": "available"
+            }
+          ],
+          "note": null
+        },
+        {
+          "sessionId": "coi-2",
+          "live": true,
+          "status": "available",
+          "seatsCount": 281,
+          "seatsMin": null,
+          "seatsExact": true,
+          "totalCapacity": 768,
+          "priceRange": "20,00€ – 22,00€",
+          "zones": [
+            {
+              "name": "Plateia",
+              "price": "20,00€",
+              "seats": 49,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "Balcão",
+              "price": "20,00€",
+              "seats": 232,
+              "seatsExact": true,
+              "status": "available"
+            }
+          ],
+          "note": null
+        }
+      ]
+    },
+    "madrid": {
+      "cityId": "madrid",
+      "checkedAt": "2026-11-29T02:45:48.029Z",
+      "sessions": [
+        {
+          "sessionId": "mad-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": null,
+          "seatsExact": false,
+          "priceRange": "Desde 24,00€",
+          "zones": [],
+          "note": null
+        }
+      ]
+    },
+    "zurique": {
+      "cityId": "zurique",
+      "checkedAt": "2026-11-29T02:45:48.232Z",
+      "sessions": [
+        {
+          "sessionId": "zur-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": null,
+          "seatsMin": 15,
+          "seatsExact": false,
+          "priceRange": "42,00€",
+          "zones": [
+            {
+              "name": "Entrada Geral",
+              "price": "42,00€",
+              "seats": 15,
+              "seatsExact": false,
+              "status": "available"
+            }
+          ],
+          "note": "A 3cket mostra stock exato abaixo de 15 lugares por zona."
+        }
+      ]
+    },
+    "tavira": {
+      "cityId": "tavira",
+      "checkedAt": "2026-11-29T02:45:48.321Z",
+      "sessions": [
+        {
+          "sessionId": "tav-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": 135,
+          "seatsMin": null,
+          "seatsExact": true,
+          "totalCapacity": 337,
+          "priceRange": "20,00€ – 22,00€",
+          "zones": [
+            {
+              "name": "Plateia",
+              "price": "22,00€",
+              "seats": 5,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "Balcão",
+              "price": "20,00€",
+              "seats": 130,
+              "seatsExact": true,
+              "status": "available"
+            }
+          ],
+          "note": null
+        }
+      ]
+    },
+    "barcelona": {
+      "cityId": "barcelona",
+      "checkedAt": "2026-11-29T02:45:48.406Z",
+      "sessions": [
+        {
+          "sessionId": "bcn-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": null,
+          "seatsMin": 16,
+          "seatsExact": false,
+          "priceRange": "26,00€",
+          "zones": [
+            {
+              "name": "Entrada Geral - Anfiteatro",
+              "price": "26,00€",
+              "seats": 1,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "Entrada Geral - Teatro",
+              "price": "26,00€",
+              "seats": 15,
+              "seatsExact": false,
+              "status": "available"
+            }
+          ],
+          "note": "A 3cket mostra stock exato abaixo de 15 lugares por zona."
+        }
+      ]
+    },
+    "ponta-delgada": {
+      "cityId": "ponta-delgada",
+      "checkedAt": "2026-11-29T02:45:53.162Z",
+      "sessions": [
+        {
+          "sessionId": "pdl-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": 633,
+          "seatsMin": null,
+          "seatsExact": true,
+          "totalCapacity": 745,
+          "priceRange": "18,00€ – 22,00€",
+          "zones": [
+            {
+              "name": "1ª Plateia",
+              "price": "22,00€",
+              "seats": 108,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "2ª Plateia",
+              "price": "20,00€",
+              "seats": 267,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "Balcão",
+              "price": "18,00€",
+              "seats": 241,
+              "seatsExact": true,
+              "status": "available"
+            },
+            {
+              "name": "Camarotes",
+              "price": "18,00€",
+              "seats": 17,
+              "seatsExact": true,
+              "status": "available"
+            }
+          ],
+          "note": null
+        }
+      ]
+    },
+    "bruxelas": {
+      "cityId": "bruxelas",
+      "checkedAt": "2026-11-29T02:45:53.538Z",
+      "sessions": [
+        {
+          "sessionId": "bru-1",
+          "live": true,
+          "status": "available",
+          "seatsCount": null,
+          "seatsExact": false,
+          "priceRange": "29,00€ – 34,00€",
+          "zones": [
+            {
+              "name": "Plateia",
+              "price": "34,00€",
+              "seats": null,
+              "seatsExact": false,
+              "status": "available"
+            },
+            {
+              "name": "Balcão",
+              "price": "29,00€",
+              "seats": null,
+              "seatsExact": false,
+              "status": "available"
+            }
+          ],
+          "note": "Lugares disponíveis por setor (sem marcação individual na planta)."
+        }
+      ]
+    }
+  }
+}

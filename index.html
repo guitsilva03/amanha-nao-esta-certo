@@ -157,6 +157,9 @@
             <button type="button" class="filter-pill" data-filter="soldout" aria-pressed="false">
               Esgotado <span class="pill-count" id="count-soldout">18</span>
             </button>
+            <button type="button" class="filter-pill" data-filter="portugal" aria-pressed="false">
+              Portugal <span class="pill-count" id="count-portugal">32</span>
+            </button>
             <button type="button" class="filter-pill" data-filter="islands" aria-pressed="false">
               Ilhas <span class="pill-count" id="count-islands">3</span>
             </button>
@@ -184,26 +187,6 @@
         <!-- grelha principal: mapa e europa a esquerda, lista de datas a direita -->
         <div class="tour-split-layout">
           <div class="map-stage-card">
-            <!-- barra superior do mapa com botoes de regioes e zoom -->
-            <div class="map-stage-header">
-              <div class="region-jump-group" role="group" aria-label="Focar região no mapa">
-                <button type="button" class="region-chip is-active" data-region-preset="all">Portugal</button>
-                <button type="button" class="region-chip" data-region-preset="norte">Norte</button>
-                <button type="button" class="region-chip" data-region-preset="centro">Centro</button>
-                <button type="button" class="region-chip" data-region-preset="lisboa">Lisboa</button>
-                <button type="button" class="region-chip" data-region-preset="algarve">Algarve</button>
-                <button type="button" class="region-chip" data-region-preset="ilhas">Ilhas</button>
-              </div>
-
-              <div class="map-zoom-controls" role="group" aria-label="Controlos de zoom do mapa">
-                <span class="zoom-readout" id="zoom-readout" aria-hidden="true">1.0×</span>
-                <button type="button" class="zoom-btn" id="zoom-out-btn" aria-label="Diminuir zoom do mapa">−</button>
-                <button type="button" class="zoom-btn" id="zoom-in-btn" aria-label="Aumentar zoom do mapa">+</button>
-                <button type="button" class="zoom-btn zoom-reset-btn" id="zoom-reset-btn"
-                  aria-label="Repor vista inicial do mapa">1:1</button>
-              </div>
-            </div>
-
             <!-- viewport do mapa em svg (zoom feito via viewbox) -->
             <div class="map-viewport" id="map-viewport">
               <svg id="portugal-svg" class="portugal-svg" viewBox="0 0 680 860" preserveAspectRatio="xMidYMid meet"
@@ -255,6 +238,15 @@
 
               <!-- pill com o nome do distrito ao passar o rato -->
               <div class="district-hover-pill" id="district-hover-pill" aria-hidden="true"></div>
+
+              <!-- controlos de zoom diretamente sobre o fundo do mapa -->
+              <div class="map-zoom-controls" role="group" aria-label="Controlos de zoom do mapa">
+                <span class="zoom-readout" id="zoom-readout" aria-hidden="true">1.0×</span>
+                <button type="button" class="zoom-btn" id="zoom-out-btn" aria-label="Diminuir zoom do mapa">−</button>
+                <button type="button" class="zoom-btn" id="zoom-in-btn" aria-label="Aumentar zoom do mapa">+</button>
+                <button type="button" class="zoom-btn zoom-reset-btn" id="zoom-reset-btn"
+                  aria-label="Repor vista inicial do mapa">1:1</button>
+              </div>
             </div>
 
             <!-- legenda dos pins do mapa -->

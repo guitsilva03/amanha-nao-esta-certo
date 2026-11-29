@@ -61,7 +61,6 @@ const dom = {
   logo3dShadow: document.getElementById('logo-3d-shadow'),
   // filtros e mapa da tour
   filterPills: Array.from(document.querySelectorAll('.filter-pill')),
-  regionChips: Array.from(document.querySelectorAll('.region-chip')),
   searchInput: document.getElementById('tour-search-input'),
   searchClear: document.getElementById('tour-search-clear'),
   resetFiltersBtn: document.getElementById('reset-filters-btn'),
@@ -569,7 +568,7 @@ function createFluidMapCamera() {
     cam.tz = clamped.zoom;
     cam.vx = 0;
     cam.vy = 0;
-    setActiveRegionChip(clamped.zoom <= 1.05 ? 'all' : null);
+    cam.activePreset = clamped.zoom <= 1.05 ? 'all' : null;
     wake();
   }
 
@@ -580,15 +579,8 @@ function createFluidMapCamera() {
     cam.tz = clamped.zoom;
     cam.vx = 0;
     cam.vy = 0;
-    setActiveRegionChip(presetKey);
-    wake();
-  }
-
-  function setActiveRegionChip(presetKey) {
     cam.activePreset = presetKey;
-    for (const chip of dom.regionChips) {
-      chip.classList.toggle('is-active', Boolean(presetKey) && chip.dataset.regionPreset === presetKey);
-    }
+    wake();
   }
 
   function resize() {
@@ -711,7 +703,7 @@ function createFluidMapCamera() {
   dom.mapViewport.addEventListener('pointerdown', (e) => {
     if (touchPinchActive) return;
     if (e.button !== 0 && e.pointerType === 'mouse') return;
-    if (e.target.closest('button.map-pin')) return;
+    if (e.target.closest('.map-zoom-controls, button.map-pin')) return;
     // no telemovel a 1.0x deixar o scroll vertical com 1 dedo funcionar (pinch com 2 dedos trata-se acima)
     if (e.pointerType === 'touch' && cam.tz <= 1.02) return;
 
@@ -748,7 +740,7 @@ function createFluidMapCamera() {
       cam.ty = clamped.cy;
       cam.vx = worldDX * 0.68;
       cam.vy = worldDY * 0.68;
-      setActiveRegionChip(null);
+      cam.activePreset = null;
       wake();
     }
   });
@@ -781,21 +773,12 @@ function createFluidMapCamera() {
     flyTo(WORLD_W / 2, WORLD_H / 2, 1, 'all');
   });
 
-  for (const chip of dom.regionChips) {
-    chip.addEventListener('click', () => {
-      const key = chip.dataset.regionPreset;
-      const preset = REGION_PRESETS[key];
-      if (preset) {
-        flyTo(preset.x, preset.y, preset.zoom, key);
-      }
-    });
-  }
-
   resize();
 
   return {
     resize,
     flyTo,
+    getPreset: () => cam.activePreset,
     refreshLabels: () => applyTransformDOM(),
   };
 }
@@ -1001,6 +984,8 @@ function sessionMatchesFilter(city, session, filter) {
       return session.status === 'available';
     case 'soldout':
       return session.status === 'soldout';
+    case 'portugal':
+      return city.region !== 'international';
     case 'islands':
       return city.region === 'madeira' || city.region === 'azores';
     case 'international':
@@ -1024,6 +1009,7 @@ function updateFilterCounts() {
     all: allPosterRows.length,
     available: allPosterRows.filter(({ session }) => session.status === 'available').length,
     soldout: allPosterRows.filter(({ session }) => session.status === 'soldout').length,
+    portugal: allPosterRows.filter(({ city }) => city.region !== 'international').length,
     islands: allPosterRows.filter(({ city }) => city.region === 'madeira' || city.region === 'azores').length,
     international: allPosterRows.filter(({ city }) => city.region === 'international').length,
   };
@@ -1114,6 +1100,18 @@ function setFilter(nextFilter, { silent = false } = {}) {
     pill.classList.toggle('is-active', active);
     pill.setAttribute('aria-pressed', String(active));
   }
+
+  // focar o mapa nas ilhas quando se escolhe esse filtro e repor vista geral nos restantes
+  if (mapCamera) {
+    if (nextFilter === 'islands') {
+      const p = REGION_PRESETS.ilhas;
+      mapCamera.flyTo(p.x, p.y, p.zoom, 'ilhas');
+    } else if (mapCamera.getPreset() === 'ilhas') {
+      const p = REGION_PRESETS.all;
+      mapCamera.flyTo(p.x, p.y, p.zoom, 'all');
+    }
+  }
+
   renderFilteredTour({ silent });
 }
 

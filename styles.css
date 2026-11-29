@@ -1516,6 +1516,11 @@ main {
   font-weight: 700;
 }
 
+.poster-row-time {
+  font-weight: 700;
+  color: rgba(17, 17, 17, 0.78);
+}
+
 .poster-row-sub {
   font-size: 0.92rem;
   font-weight: 600;
@@ -1828,8 +1833,25 @@ dialog[open]::backdrop {
 }
 
 .dialog-session-date {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
   font-weight: 800;
   font-size: 1.14rem;
+}
+
+.dialog-session-time {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--cream);
+  border: 1.5px solid rgba(17, 17, 17, 0.28);
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
 }
 
 .dialog-session-platform {

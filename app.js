@@ -999,7 +999,7 @@ function sessionMatchesFilter(city, session, filter) {
 function cityMatchesSearch(city, query) {
   if (!query) return true;
   const haystack = normalizeText(
-    `${city.name} ${city.posterName} ${city.district} ${city.venue} ${city.sessions.map((s) => `${s.posterDate} ${s.fullDate} ${s.platform}`).join(' ')}`
+    `${city.name} ${city.posterName} ${city.district} ${city.venue} ${city.sessions.map((s) => `${s.posterDate} ${s.fullDate} ${s.time || ''} ${s.platform}`).join(' ')}`
   );
   return haystack.includes(query);
 }
@@ -1054,7 +1054,8 @@ function renderFilteredTour({ silent = false } = {}) {
     btn.dataset.cityId = city.id;
 
     const statusText = session.status === 'soldout' ? 'Esgotado' : `Bilhetes disponíveis (${session.platform})`;
-    btn.setAttribute('aria-label', `${city.name}, ${session.fullDate} — ${statusText}. Abrir detalhes e bilheteira`);
+    const timeSuffix = session.time ? ` às ${session.time}` : '';
+    btn.setAttribute('aria-label', `${city.name}, ${session.fullDate}${timeSuffix} — ${statusText}. Abrir detalhes e bilheteira`);
 
     btn.innerHTML = `
       <span class="poster-row-text">
@@ -1062,6 +1063,7 @@ function renderFilteredTour({ silent = false } = {}) {
           <span>${city.posterName}</span>
           <span class="poster-row-sep" aria-hidden="true">-</span>
           <span class="poster-row-date">${session.posterDate}</span>
+          ${session.time ? `<span class="poster-row-sep" aria-hidden="true">-</span><span class="poster-row-time">${session.time}</span>` : ''}
         </span>
         <span class="poster-row-sub">${city.venue} - ${session.platform}</span>
       </span>
@@ -1207,9 +1209,10 @@ function renderDialogSessions(city, livePayload = null, { loading = false } = {}
     li.className = `dialog-session-row${isSoldOut ? ' is-soldout' : ''}`;
 
     const actionLabel = isSoldOut ? 'Esgotado ↗' : `${session.platform} ↗`;
+    const dateWithTime = session.time ? `${session.fullDate} às ${session.time}` : session.fullDate;
     const accessibleLabel = isSoldOut
-      ? `Ver sessão esgotada de ${city.name} (${session.fullDate}) em ${session.platform}`
-      : `Comprar bilhetes para ${city.name} (${session.fullDate}) em ${session.platform}`;
+      ? `Ver sessão esgotada de ${city.name} (${dateWithTime}) em ${session.platform}`
+      : `Comprar bilhetes para ${city.name} (${dateWithTime}) em ${session.platform}`;
 
     const priceHtml = liveInfo?.priceRange
       ? `<span class="price-pill">${escapeHtml(liveInfo.priceRange)}</span>`
@@ -1217,11 +1220,14 @@ function renderDialogSessions(city, livePayload = null, { loading = false } = {}
 
     const zonesHtml = buildZonesHtml(liveInfo);
     const noteHtml = liveInfo?.note ? `<p class="session-live-note">${escapeHtml(liveInfo.note)}</p>` : '';
+    const timePillHtml = session.time
+      ? `<span class="dialog-session-time">${escapeHtml(session.time)}</span>`
+      : '';
 
     li.innerHTML = `
       <div class="dialog-session-top">
         <div class="dialog-session-meta">
-          <span class="dialog-session-date">${escapeHtml(session.fullDate)}</span>
+          <span class="dialog-session-date">${escapeHtml(session.fullDate)}${timePillHtml}</span>
           <span class="dialog-session-platform">Bilheteira oficial: ${escapeHtml(session.platform)}</span>
         </div>
         <a

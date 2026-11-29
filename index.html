@@ -14,13 +14,13 @@
   <link rel="stylesheet" href="./styles.css?v=2">
 </head>
 <body data-view="home">
-  <!-- Skip Link (WCAG 2.4.1) -->
+  <!-- atalho de acessibilidade para saltar logo para o conteudo -->
   <a href="#main-content" class="skip-link visually-hidden">Saltar para o conteúdo principal</a>
 
-  <!-- Centralized Live Region -->
+  <!-- zona oculta para avisos a leitores de ecra -->
   <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Persistent Minimal Header: HOME / TOUR Right -->
+  <!-- header fixo no topo com home e tour -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <nav class="primary-nav" aria-label="Principal">
@@ -33,9 +33,7 @@
   </header>
 
   <main id="main-content">
-    <!-- =========================================================
-         VIEW 1: HOME — SKY HERO WITH PEDRO PORTRAIT + INTERACTIVE 3D LOGO
-    ========================================================== -->
+    <!-- pagina inicial (home) -->
     <section id="view-home" class="app-view" data-view-panel="home">
       <div class="home-sky-hero" id="home-sky-hero">
         <img
@@ -53,14 +51,14 @@
             Amanhã Não Está Certo — Pedro Teixeira da Mota — Tour 2026/2027
           </h1>
 
-          <!-- Interactive Solid 3D Tilt Stage: Pedro Portrait on top of Extruded ANEC Logo -->
+          <!-- contentor do logo 3d interativo -->
           <div
             class="logo-3d-stage"
             id="logo-3d-stage"
             aria-label="Logótipo 3D interativo Amanhã Não Está Certo com retrato de Pedro Teixeira da Mota"
           >
             <div class="logo-3d-rig" id="logo-3d-rig">
-              <!-- Pedro Pixel-Art Portrait perched cleanly on top of the logo -->
+              <!-- retrato do pedro em cima do logo -->
               <div class="pedro-3d-medallion" aria-hidden="true">
                 <div class="pedro-medallion-face">
                   <img
@@ -73,7 +71,7 @@
                 </div>
               </div>
 
-              <!-- Tight Solid Volumetric 3D "AMANHÃ NÃO ESTÁ CERTO" Official Logo -->
+              <!-- logo principal com camadas para dar profundidade em 3d -->
               <div class="anec-3d-extrusion" id="anec-3d-extrusion">
                 <img
                   src="./assets/anec-logo.png"
@@ -86,7 +84,7 @@
                 <div class="anec-specular-sheen" id="anec-specular-sheen" aria-hidden="true"></div>
               </div>
 
-              <!-- Ground Shadow -->
+              <!-- sombra por baixo do logo -->
               <div class="logo-3d-shadow" id="logo-3d-shadow" aria-hidden="true"></div>
             </div>
           </div>
@@ -100,7 +98,7 @@
         </div>
       </div>
 
-      <!-- Ribbed Acid-Lime Official Poster Teaser Band -->
+      <!-- seccao verde de resumo da tour -->
       <div class="home-poster-band poster-texture">
         <div class="poster-band-inner">
           <div class="poster-band-copy">
@@ -150,11 +148,9 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         VIEW 2: TOUR — SHARP VECTOR PORTUGAL MAP + EUROPA + POSTER LIST
-    ========================================================== -->
+    <!-- pagina da tour com mapa interativo e lista de datas -->
     <section id="view-tour" class="app-view" data-view-panel="tour" hidden>
-      <!-- Minimal Sky Header Strip (Only HOME and TOUR in Header) -->
+      <!-- faixa azul de fundo para o header da tour -->
       <div class="subpage-sky-banner tour-banner">
         <img
           src="./assets/hero-sky.jpg"
@@ -170,7 +166,7 @@
       </div>
 
       <div class="tour-workspace">
-        <!-- Filters & Search Toolbar -->
+        <!-- barra de filtros e pesquisa -->
         <div class="tour-controls">
           <div class="filter-pills" role="group" aria-label="Filtrar datas da digressão">
             <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">
@@ -210,10 +206,10 @@
           </div>
         </div>
 
-        <!-- Main Split: Fluid Portugal Map + Europa Strip (Left) + Official Poster Dates List (Right) -->
+        <!-- grelha principal: mapa e europa a esquerda, lista de datas a direita -->
         <div class="tour-split-layout">
           <div class="map-stage-card">
-            <!-- Map Top Bar: Quick Region Focus + Zoom Controls -->
+            <!-- barra superior do mapa com botoes de regioes e zoom -->
             <div class="map-stage-header">
               <div class="region-jump-group" role="group" aria-label="Focar região no mapa">
                 <button type="button" class="region-chip is-active" data-region-preset="all">Portugal</button>
@@ -232,7 +228,7 @@
               </div>
             </div>
 
-            <!-- Sharp Native-Vector Interactive Map Viewport (Zero-Lag SVG viewBox Zoom!) -->
+            <!-- viewport do mapa em svg (zoom feito via viewbox) -->
             <div class="map-viewport" id="map-viewport">
               <svg
                 id="portugal-svg"
@@ -248,10 +244,10 @@
                   </pattern>
                 </defs>
 
-                <!-- Large ocean grid canvas covering any zoom/pan viewBox -->
+                <!-- grelha de fundo do oceano grande o suficiente para cobrir qualquer zoom -->
                 <rect x="-800" y="-800" width="2400" height="2600" fill="url(#ocean-grid)" />
 
-                <!-- Compass Rose -->
+                <!-- rosa dos ventos -->
                 <g class="compass-rose" transform="translate(618 796)" aria-hidden="true">
                   <circle cx="0" cy="0" r="22" fill="rgba(10,56,96,0.24)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
                   <polygon points="0,-16 4,0 0,-3 -4,0" fill="#FFD41F" />
@@ -259,32 +255,32 @@
                   <text x="0" y="-26" text-anchor="middle" fill="#FFFFFF" font-family="'Barlow Condensed', sans-serif" font-size="11" font-weight="800" letter-spacing="0.06em">N</text>
                 </g>
 
-                <!-- Inset Box 1: Açores (x:24 y:120 w:204 h:176) -->
+                <!-- caixa dos acores -->
                 <g class="map-inset-frame" id="inset-azores">
                   <rect x="24" y="120" width="204" height="176" rx="14" fill="rgba(9, 64, 112, 0.34)" stroke="rgba(255,255,255,0.78)" stroke-width="1.8" stroke-dasharray="6 4" />
                   <text x="36" y="143" fill="#FFFFFF" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="800" letter-spacing="0.08em">AÇORES</text>
                   <g id="azores-layer"></g>
                 </g>
 
-                <!-- Inset Box 2: Madeira (x:24 y:326 w:204 h:164) -->
+                <!-- caixa da madeira -->
                 <g class="map-inset-frame" id="inset-madeira">
                   <rect x="24" y="326" width="204" height="164" rx="14" fill="rgba(9, 64, 112, 0.34)" stroke="rgba(255,255,255,0.78)" stroke-width="1.8" stroke-dasharray="6 4" />
                   <text x="36" y="349" fill="#FFFFFF" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="800" letter-spacing="0.08em">MADEIRA</text>
                   <g id="madeira-layer"></g>
                 </g>
 
-                <!-- Mainland 18 Districts (No expensive feDropShadow — uses ultra-fast solid vector offset shadow!) -->
+                <!-- distritos de portugal continental desenhados via js -->
                 <g id="mainland-layer"></g>
               </svg>
 
-              <!-- Crisp 1:1 Screen-Space Pin Overlay (Zero CSS scale blur!) -->
+              <!-- camada de pins por cima do svg -->
               <div class="map-pins-layer" id="map-pins-layer"></div>
 
-              <!-- District hover badge -->
+              <!-- pill com o nome do distrito ao passar o rato -->
               <div class="district-hover-pill" id="district-hover-pill" aria-hidden="true"></div>
             </div>
 
-            <!-- Map Legend Bar (Exact 1:1 Centered SVG Match with Actual Map Pins!) -->
+            <!-- legenda dos pins do mapa -->
             <div class="map-legend">
               <div class="legend-items">
                 <span class="legend-item">
@@ -314,7 +310,7 @@
               </div>
             </div>
 
-            <!-- Dedicated Europa International Tour Strip (All 8 Official European Cities!) -->
+            <!-- faixa com as 8 datas internacionais na europa -->
             <div class="europa-strip poster-texture" aria-label="Datas internacionais na Europa">
               <div class="europa-strip-head">
                 <span class="europa-strip-badge">TOUR EUROPA</span>
@@ -323,7 +319,7 @@
             </div>
           </div>
 
-          <!-- Official Ribbed Lime-Green Poster Dates List (Synchronized with Map) -->
+          <!-- lista lateral de todas as datas sincronizada com o mapa -->
           <aside class="poster-list-card poster-texture" aria-label="Lista de datas da tour">
             <div class="poster-list-inner">
               <div class="poster-list-header">
@@ -350,7 +346,7 @@
     </section>
   </main>
 
-  <!-- Official BRIDGETOWN Label Footer -->
+  <!-- rodape bridgetown -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-bridgetown">
@@ -384,9 +380,7 @@
     </div>
   </footer>
 
-  <!-- =========================================================
-       NATIVE <dialog> FOR MAP PIN DETAILS & OFFICIAL TICKET LINKS
-  ========================================================== -->
+  <!-- modal de detalhes da cidade e links para bilhetes -->
   <dialog id="city-dialog" class="city-dialog" closedby="any" aria-labelledby="dialog-city-title">
     <div class="dialog-card">
       <div class="dialog-header poster-texture">

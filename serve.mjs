@@ -10,7 +10,7 @@ import {
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 4173);
-const AUTO_REFRESH_MS = 5 * 60 * 1000; // Auto-refresh every 5 minutes
+const AUTO_REFRESH_MS = 5 * 60 * 1000; // atualizar cache a cada 5 min
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -30,7 +30,7 @@ const server = http.createServer(async (req, res) => {
   const parsedUrl = new URL(req.url || '/', `http://127.0.0.1:${PORT}`);
   const pathname = decodeURIComponent(parsedUrl.pathname);
 
-  // Live full-tour snapshot (returns cached or refreshes if empty)
+  // endpoint com o estado de todas as cidades (usa cache se ja tiver dados)
   if (pathname === '/api/availability/all') {
     try {
       const snap = getCachedAvailabilitySnapshot();
@@ -47,7 +47,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Live single-city availability endpoint
+  // endpoint para ir buscar uma cidade especifica
   if (pathname === '/api/availability') {
     const cityId = parsedUrl.searchParams.get('cityId') || '';
 
@@ -76,7 +76,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Static files
+  // servir ficheiros estaticos
   const safePath = path.normalize(pathname === '/' ? '/index.html' : pathname).replace(/^(\.\.[/\\])+/, '');
   const filePath = path.join(ROOT, safePath);
 
@@ -101,7 +101,7 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`Server running at http://127.0.0.1:${PORT}/`);
 
-  // Warm up live availability quietly on startup and auto-refresh every 5 minutes
+  // carregar os dados logo no arranque e depois atualizar de 5 em 5 min
   setTimeout(() => {
     refreshAllLiveAvailability({ force: false }).catch(() => {});
   }, 1000);

@@ -1,7 +1,4 @@
-/* ==========================================================================
-   Amanhã Não Está Certo — Pedro Teixeira da Mota (Bridgetown)
-   Visual Language: David Milan Pop-Art Sky × Interactive 3D Logo × Ribbed Lime Tour Poster
-   ========================================================================== */
+/* estilos principais do site da tour amanha nao esta certo */
 
 :root {
   --sky-deep: #157CC8;
@@ -34,7 +31,7 @@
   --header-height: 76px;
 }
 
-/* Base Reset */
+/* reset basico */
 *,
 *::before,
 *::after {
@@ -79,7 +76,7 @@ input {
   color: inherit;
 }
 
-/* Visually Hidden Utility (modern-web-guidance accessibility pattern) */
+/* utilitario para esconder visualmente mantendo acessivel a leitores de ecra */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -129,7 +126,7 @@ h1[tabindex="-1"]:focus-visible {
   }
 }
 
-/* Authentic Ribbed Acid-Lime Tour Poster Texture */
+/* textura verde canelada usada nas faixas e lista de datas */
 .poster-texture {
   background-color: var(--poster-lime);
   background-image: repeating-linear-gradient(90deg,
@@ -139,9 +136,7 @@ h1[tabindex="-1"]:focus-visible {
       rgba(255, 255, 255, 0.065) 5px);
 }
 
-/* ==========================================================================
-   PERSISTENT HEADER (Minimal Left-Aligned HOME / TOUR)
-   ========================================================================== */
+/* header fixo no topo (home e tour) */
 
 .site-header {
   position: absolute;
@@ -221,9 +216,7 @@ main {
   display: none;
 }
 
-/* ==========================================================================
-   VIEW 1: HOME — HD SKY HERO WITH PEDRO PORTRAIT + SOLID 3D TILT LOGO
-   ========================================================================== */
+/* vista 1: home com fundo de ceu e logo 3d */
 
 .home-sky-hero {
   position: relative;
@@ -259,7 +252,7 @@ main {
   max-width: 780px;
 }
 
-/* Interactive Solid 3D Tilt Stage */
+/* zona interativa do logo 3d */
 .logo-3d-stage {
   position: relative;
   width: min(90vw, 560px);
@@ -286,7 +279,7 @@ main {
   will-change: transform;
 }
 
-/* Pedro Pixel-Art Medallion Seated Cleanly on Top of the 3D Logo (Solid Single Piece) */
+/* retrato do pedro colocado por cima do logo */
 .pedro-3d-medallion {
   position: relative;
   width: clamp(110px, 17vw, 146px);
@@ -319,7 +312,7 @@ main {
   pointer-events: none;
 }
 
-/* Tight Solid Volumetric 3D "AMANHÃ NÃO ESTÁ CERTO" Official Logo (0.75px sub-pixel depth) */
+/* camadas do logo para simular profundidade em 3d */
 .anec-3d-extrusion {
   position: relative;
   width: 100%;
@@ -347,7 +340,7 @@ main {
   will-change: transform;
 }
 
-/* Specular light sheen masked strictly to the transparent PNG silhouette */
+/* brilho subtil recortado pela mascara do proprio png */
 .anec-specular-sheen {
   position: absolute;
   inset: 0;
@@ -372,7 +365,7 @@ main {
   mask-position: center;
 }
 
-/* Subtle Ground Shadow */
+/* sombra no chao por baixo do logo */
 .logo-3d-shadow {
   width: 68%;
   height: 20px;
@@ -419,7 +412,7 @@ main {
   background-color: var(--sticker-yellow);
 }
 
-/* Ribbed Acid-Lime Tour Teaser Band on Home */
+/* faixa verde de resumo da tour na home */
 .home-poster-band {
   padding: clamp(44px, 6vw, 72px) clamp(18px, 4vw, 48px);
   border-bottom: 3px solid var(--ink);
@@ -549,7 +542,7 @@ main {
   gap: 14px;
 }
 
-/* Shared Tactile Buttons */
+/* botoes reutilizaveis */
 .btn-sticker-dark,
 .btn-sticker-outline {
   display: inline-flex;
@@ -597,9 +590,7 @@ main {
   font-size: 0.7rem;
 }
 
-/* ==========================================================================
-   TOUR SUBPAGE MINIMAL SKY HEADER STRIP (HOME & TOUR ONLY)
-   ========================================================================== */
+/* faixa azul do topo na vista tour */
 
 .subpage-sky-banner {
   position: relative;
@@ -622,9 +613,7 @@ main {
   border: 0;
 }
 
-/* ==========================================================================
-   VIEW 2: TOUR — FLUID 60FPS PORTUGAL MAP + EUROPA + OFFICIAL POSTER LIST
-   ========================================================================== */
+/* vista 2: pagina da tour com mapa, europa e lista de datas */
 
 .tour-workspace {
   max-width: 1440px;
@@ -635,7 +624,7 @@ main {
   gap: 18px;
 }
 
-/* Filter Bar & Search */
+/* barra de filtros e caixa de pesquisa */
 .tour-controls {
   display: flex;
   flex-wrap: wrap;
@@ -780,7 +769,7 @@ main {
   display: none;
 }
 
-/* Split Layout — Left Map Card sets row height; Right Dates Card stretches to match 1:1 */
+/* grelha de duas colunas: mapa define a altura e a lista de datas acompanha */
 .tour-split-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.32fr) minmax(340px, 0.86fr);
@@ -788,7 +777,7 @@ main {
   align-items: stretch;
 }
 
-/* Map Card */
+/* card do mapa */
 .map-stage-card {
   display: flex;
   flex-direction: column;
@@ -885,7 +874,7 @@ main {
   font-size: 0.95rem;
 }
 
-/* Native Vector Map Viewport (Zero CSS scale blur, Zero feDropShadow lag!) */
+/* viewport do mapa em svg (zoom nativo no viewbox para manter nitidez) */
 .map-viewport {
   position: relative;
   width: 100%;
@@ -913,7 +902,7 @@ main {
   display: block;
 }
 
-/* Fast Vector Shadow + Seamless Outer Coastline + Solid Crisp District Fills */
+/* sombra vetorial, contorno exterior e preenchimento dos distritos */
 .land-vector-shadow path {
   fill: #0A4675;
   opacity: 0.45;
@@ -975,7 +964,7 @@ main {
   opacity: 1;
 }
 
-/* Crisp 1:1 Screen-Space Pin Layer (Always 100% Retina Sharp at Every Zoom!) */
+/* camada de pins em coordenadas do ecra para nao desfocar no zoom */
 .map-pins-layer {
   position: absolute;
   inset: 0;
@@ -1029,7 +1018,7 @@ main {
   pointer-events: none;
 }
 
-/* Pin Circles — Crisp Centered Inline SVGs, 100% IDENTICAL to Map Legend! */
+/* circulos dos pins com svgs centrados iguais aos da legenda */
 .pin-body {
   position: relative;
   width: 20px;
@@ -1058,14 +1047,14 @@ main {
   }
 }
 
-/* 1. Bilhetes disponíveis -> Vivid Yellow Circle with crisp centered Check SVG */
+/* bilhetes disponiveis: circulo amarelo com visto */
 .map-pin.status-available .pin-body {
   background: var(--sticker-yellow);
   color: var(--ink);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 0 var(--ink), 0 4px 8px rgba(7, 36, 64, 0.25);
 }
 
-/* 2. Arenas (Lisboa & Porto) -> Larger Coral-Red Pin with crisp centered Star SVG */
+/* arenas (lisboa e porto): pin maior a vermelho com estrela */
 .map-pin.is-featured .pin-body {
   width: 26px;
   height: 26px;
@@ -1075,7 +1064,7 @@ main {
   box-shadow: 0 0 0 2px var(--white), 0 3px 0 var(--ink), 0 6px 12px rgba(7, 36, 64, 0.34);
 }
 
-/* 3. Esgotado -> Clean Neutral Gray Circle with dead-center Cross SVG */
+/* esgotado: circulo cinzento com cruz centrada */
 .map-pin.status-soldout .pin-body {
   width: 19px;
   height: 19px;
@@ -1085,7 +1074,7 @@ main {
   box-shadow: 0 1.5px 0 rgba(17, 17, 17, 0.72);
 }
 
-/* Multi-Session Badge */
+/* badge pequeno quando uma cidade tem mais de uma sessao */
 .pin-count {
   position: absolute;
   top: -7px;
@@ -1104,7 +1093,7 @@ main {
   text-align: center;
 }
 
-/* Smart Collision-Free City Labels (Readable Right on the Map!) */
+/* etiquetas de nome da cidade visiveis no mapa sem colidir */
 .pin-city-tag {
   position: absolute;
   top: 50%;
@@ -1149,14 +1138,14 @@ main {
   color: rgba(255, 255, 255, 0.82);
 }
 
-/* Hide static tag while detailed hover tooltip is active */
+/* esconder a etiqueta fixa quando a tooltip de hover esta aberta */
 .map-pin:hover .pin-city-tag,
 .map-pin:focus-visible .pin-city-tag,
 .map-pin.is-highlighted .pin-city-tag {
   opacity: 0;
 }
 
-/* Detailed Hover / Focus Tooltip */
+/* tooltip com cidade e data ao passar o rato ou focar */
 .pin-tooltip {
   position: absolute;
   left: 50%;
@@ -1192,7 +1181,7 @@ main {
   transform: translate(-50%, 0);
 }
 
-/* Map Legend Bar — Exact 1:1 Pin Icons with Generous Spacing */
+/* barra de legenda por baixo do mapa */
 .map-legend {
   display: flex;
   flex-wrap: wrap;
@@ -1259,7 +1248,7 @@ main {
   color: var(--muted);
 }
 
-/* Dedicated Europa International Tour Strip (8 Official Cities — Matches Dates Box Texture!) */
+/* faixa das 8 datas da tour europa com a mesma textura verde das datas */
 .europa-strip {
   padding: 14px 16px 16px;
   border-top: 2.5px solid var(--ink);
@@ -1434,9 +1423,7 @@ main {
   color: var(--ink);
 }
 
-/* ==========================================================================
-   OFFICIAL RIBBED LIME-GREEN POSTER DATES SIDEBAR
-   ========================================================================== */
+/* lista lateral de todas as datas */
 
 .poster-list-card {
   position: relative;
@@ -1495,7 +1482,7 @@ main {
   padding: 10px 12px;
 }
 
-/* Desktop side-by-side split only: lock dates list height 1:1 to Map card with internal scroll */
+/* so em desktop e que prendemos a altura da lista ao card do mapa com scroll interno */
 @media (min-width: 1081px) {
   .poster-list-inner {
     position: absolute;
@@ -1639,9 +1626,7 @@ main {
   color: var(--ink);
 }
 
-/* ==========================================================================
-   NATIVE <dialog> MODAL FOR PIN DETAILS & DIRECT OFFICIAL TICKET LINKS
-   ========================================================================== */
+/* modal nativa com detalhes da cidade e bilheteiras */
 
 dialog.city-dialog {
   padding: 0;
@@ -1895,7 +1880,7 @@ dialog[open]::backdrop {
   color: var(--muted);
 }
 
-/* Real-Time Seat Count & Zone Breakdown */
+/* contagem de lugares disponiveis e chips por zona */
 .session-live-summary {
   display: flex;
   flex-wrap: wrap;
@@ -2081,9 +2066,7 @@ dialog[open]::backdrop {
   text-wrap: pretty;
 }
 
-/* ==========================================================================
-   OFFICIAL BRIDGETOWN LABEL FOOTER
-   ========================================================================== */
+/* rodape bridgetown */
 
 .site-footer {
   background: var(--black);
@@ -2158,9 +2141,7 @@ dialog[open]::backdrop {
   color: var(--poster-lime);
 }
 
-/* ==========================================================================
-   RESPONSIVE BREAKPOINTS & TOUCH TARGETS (100% MOBILE COMPATIBLE)
-   ========================================================================== */
+/* media queries para tablet, telemovel e ecras tateis */
 
 @media (pointer: coarse) {
   .nav-link,

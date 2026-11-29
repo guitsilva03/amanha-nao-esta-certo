@@ -1,4 +1,4 @@
-// Auto-generated from official Portugal CAOP / GeoJSON district & archipelago boundaries
+// limites dos distritos e ilhas de portugal convertidos de geojson para coordenadas do svg
 export const MAP_VIEWBOX = {"width":680,"height":840};
 
 export const INSET_BOXES = {

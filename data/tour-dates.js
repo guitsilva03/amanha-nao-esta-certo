@@ -1,5 +1,5 @@
-// Tour "Amanhã Não Está Certo" — 4.º Solo de Pedro Teixeira da Mota (Bridgetown)
-// Datas, estados e links de venda oficiais sincronizados diretamente de https://linktr.ee/touranec
+// lista de datas da tour amanha nao esta certo (pedro teixeira da mota)
+// links diretos para as bilheteiras oficiais de cada sala
 
 export const TOUR_INFO = {
   title: 'Amanhã Não Está Certo',
@@ -18,7 +18,7 @@ export const TOUR_INFO = {
 };
 
 export const TOUR_CITIES = [
-  // ===================== ARENAS EM DESTAQUE =====================
+  // arenas principais (lisboa e porto)
   {
     id: 'lisboa',
     name: 'Lisboa',
@@ -91,7 +91,7 @@ export const TOUR_CITIES = [
     ],
   },
 
-  // ===================== PORTUGAL CONTINENTAL & ILHAS =====================
+  // resto das datas em portugal e europa
   {
     id: 'vf-xira',
     name: 'Vila Franca de Xira',

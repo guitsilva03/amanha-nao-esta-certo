@@ -40,7 +40,7 @@ const state = {
 const allPosterRows = getPosterOrderSessions();
 const cityById = new Map(TOUR_CITIES.map((c) => [c.id, c]));
 
-// DOM References
+// referencias aos elementos do dom
 const dom = {
   announcer: document.getElementById('live-announcer'),
   navLinks: Array.from(document.querySelectorAll('.nav-link')),
@@ -52,14 +52,14 @@ const dom = {
     home: document.getElementById('home-heading'),
     tour: document.getElementById('tour-heading'),
   },
-  // 3D Logo Stage
+  // logo 3d da home
   heroSky: document.getElementById('home-sky-hero'),
   logo3dStage: document.getElementById('logo-3d-stage'),
   logo3dRig: document.getElementById('logo-3d-rig'),
   anecExtrusion: document.getElementById('anec-3d-extrusion'),
   anecSheen: document.getElementById('anec-specular-sheen'),
   logo3dShadow: document.getElementById('logo-3d-shadow'),
-  // Tour Controls & Map
+  // filtros e mapa da tour
   filterPills: Array.from(document.querySelectorAll('.filter-pill')),
   regionChips: Array.from(document.querySelectorAll('.region-chip')),
   searchInput: document.getElementById('tour-search-input'),
@@ -80,7 +80,7 @@ const dom = {
   posterDatesList: document.getElementById('poster-dates-list'),
   posterListCounter: document.getElementById('poster-list-counter'),
   posterEmptyState: document.getElementById('poster-empty-state'),
-  // Dialog
+  // modal da cidade
   dialog: document.getElementById('city-dialog'),
   dialogRegion: document.getElementById('dialog-region'),
   dialogTitle: document.getElementById('dialog-city-title'),
@@ -116,21 +116,19 @@ function createSvgEl(tag, attrs = {}) {
   return el;
 }
 
-// ============================================================================
-// 1. SOLID 3D TILT "AMANHÃ NÃO ESTÁ CERTO" LOGO + PEDRO PORTRAIT (SPRING-BACK)
-// ============================================================================
+// 1. efeito 3d do logo na home com regresso suave a posicao inicial
 
 function initInteractive3DLogo() {
   if (!dom.anecExtrusion || !dom.logo3dStage || !dom.logo3dRig) return;
 
-  // Build 10 ultra-tight sub-pixel depth slices (0.75px step -> 0.3px shift at max tilt = 100% solid, zero slice gaps!)
+  // criar 10 camadas finas atras da imagem principal para dar efeito de volume sem folgas
   const DEPTH_SLICES = 10;
   const frontImg = dom.anecExtrusion.querySelector('.anec-layer-front');
   const sliceFrag = document.createDocumentFragment();
 
   for (let i = DEPTH_SLICES; i >= 1; i--) {
     const t = i / DEPTH_SLICES;
-    const z = 8 - i * 0.75; // tightly packed from 0.5px up to 7.25px behind front at 8px
+    const z = 8 - i * 0.75; // camadas empilhadas atras da frente (8px)
     const brightness = (0.72 - t * 0.52).toFixed(2);
     const saturate = (1.28 - t * 0.32).toFixed(2);
 
@@ -146,7 +144,7 @@ function initInteractive3DLogo() {
   }
   dom.anecExtrusion.insertBefore(sliceFrag, frontImg);
 
-  // Tactile spring-back 3D tilt: clamped strictly within +-24deg Y / +-16deg X so it NEVER bugs out edge-on!
+  // limitar inclinacao a +-24deg em y e +-16deg em x para o logo nunca ficar de lado
   const BASE_X = 3;
   const BASE_Y = -4;
   const MAX_X = 16;
@@ -176,7 +174,7 @@ function initInteractive3DLogo() {
     const dt = logo.lastTime ? Math.min(0.05, (now - logo.lastTime) / 1000) : 0.016;
     logo.lastTime = now;
 
-    // Gentle organic float when motion is allowed and user isn't actively dragging
+    // pequena oscilacao automatica quando nao esta a ser arrastado
     let floatX = 0;
     let floatY = 0;
     if (!prefersReducedMotion.matches && !logo.isDragging && state.view === 'home') {
@@ -185,7 +183,7 @@ function initInteractive3DLogo() {
       floatY = Math.cos(logo.phase * 0.85) * 2.6;
     }
 
-    // Always springs back cleanly to BASE + hover when released (never stuck sideways!)
+    // quando larga o rato/dedo volta sempre a posicao base
     const targetX = logo.isDragging
       ? clamp(BASE_X + logo.dragX, -MAX_X, MAX_X)
       : clamp(BASE_X + (logo.isHovering ? logo.hoverX : 0) + floatX, -MAX_X, MAX_X);
@@ -224,7 +222,7 @@ function initInteractive3DLogo() {
     }
   }
 
-  // Tactile drag-to-tilt with smooth rubber-band clamping & automatic spring-back on release
+  // arrastar para rodar ligeiramente o logo com efeito elastico
   dom.logo3dStage.addEventListener('pointerdown', (e) => {
     logo.isDragging = true;
     logo.startClientX = e.clientX;
@@ -240,7 +238,7 @@ function initInteractive3DLogo() {
     if (!logo.isDragging) return;
     const dx = e.clientX - logo.startClientX;
     const dy = e.clientY - logo.startClientY;
-    // Soft rubber-band curve via tanh so it feels weighted and NEVER flips awkwardly
+    // curva com tanh para travar a rotacao suavemente nos limites
     logo.dragY = Math.tanh(dx / 140) * MAX_Y;
     logo.dragX = Math.tanh(-dy / 140) * MAX_X;
   });
@@ -256,7 +254,7 @@ function initInteractive3DLogo() {
   dom.logo3dStage.addEventListener('pointerup', end3dDrag);
   dom.logo3dStage.addEventListener('pointercancel', end3dDrag);
 
-  // Smooth cursor hover tilt across the sky hero
+  // inclinacao ligeira ao passar o rato na zona do ceu
   dom.heroSky.addEventListener('pointermove', (e) => {
     if (logo.isDragging || e.pointerType === 'touch') return;
     const r = dom.heroSky.getBoundingClientRect();
@@ -278,9 +276,7 @@ function initInteractive3DLogo() {
   ensureLoop();
 }
 
-// ============================================================================
-// 2. SAME-DOCUMENT VIEW TRANSITIONS & SPA ROUTING (HOME / TOUR ONLY)
-// ============================================================================
+// 2. navegacao entre vistas (home e tour) com view transitions
 
 function getValidView(raw) {
   const clean = String(raw || '').replace(/^#/, '').toLowerCase();
@@ -359,14 +355,12 @@ function navigateTo(targetView, { pushHash = true, focusHeading = true, filterPr
   transition.finished.finally(finishRouting);
 }
 
-// ============================================================================
-// 3. ZERO-LAG NATIVE-VECTOR SVG VIEWBOX CAMERA + 1:1 SCREEN-SPACE RETINA PINS
-// ============================================================================
+// 3. camara do mapa svg via viewbox e posicionamento dos pins no ecra
 
 let mapCamera = null;
 const mapPinRecords = [];
 
-// West-coast, northern Atlantic, Faro & Ponta Delgada labels point left into open space; inland points right
+// cidades da costa oeste e ilhas levam a etiqueta a esquerda para nao sobrepor o resto do mapa
 const LEFT_LABEL_CITIES = new Set([
   'braga',
   'porto',
@@ -383,21 +377,21 @@ function createFluidMapCamera() {
   const MIN_ZOOM = 1;
   const MAX_ZOOM = 4.6;
   const WORLD_W = MAP_VIEWBOX.width;
-  const WORLD_H = 856; // Extra bottom padding so Algarve sits comfortably inside frame
+  const WORLD_H = 856; // margem extra em baixo para o algarve respirar bem
 
   const cam = {
     viewW: 680,
     viewH: 640,
     fitScale: 0.72,
-    // Current interpolated camera in world coords
+    // posicao atual interpolada da camara
     cx: WORLD_W / 2,
     cy: WORLD_H / 2,
     zoom: 1,
-    // Target camera
+    // posicao alvo da camara
     tx: WORLD_W / 2,
     ty: WORLD_H / 2,
     tz: 1,
-    // Drag & fling inertia
+    // estado do arrasto e inercia
     vx: 0,
     vy: 0,
     isDragging: false,
@@ -452,7 +446,7 @@ function createFluidMapCamera() {
         continue;
       }
 
-      // Compute compact screen-space bounding box of this pin's label
+      // calcular a bounding box da etiqueta no ecra para evitar sobreposicoes
       const pinHalf = rec.featured ? 15 : 12;
       const labelW = rec.labelWidth;
       const labelH = 18;
@@ -461,7 +455,7 @@ function createFluidMapCamera() {
       const ly1 = sy - labelH / 2;
       const ly2 = sy + labelH / 2;
 
-      // Also avoid covering any higher-priority pin circle or label
+      // verificar se colide com pins ou etiquetas com mais prioridade
       let collides = lx1 < 4 || lx2 > cam.viewW - 4 || ly1 < 4 || ly2 > cam.viewH - 4;
       if (!collides) {
         for (const box of placedBoxes) {
@@ -479,7 +473,7 @@ function createFluidMapCamera() {
         rec.el.classList.remove('show-label');
       }
 
-      // Always reserve the pin dot itself so later labels don't draw over an existing pin
+      // reservar a zona do proprio pin para nenhuma etiqueta passar por cima
       placedBoxes.push({ x1: sx - pinHalf, y1: sy - pinHalf, x2: sx + pinHalf, y2: sy + pinHalf });
     }
   }
@@ -491,7 +485,7 @@ function createFluidMapCamera() {
     const vx = cam.cx - vw / 2;
     const vy = cam.cy - vh / 2;
 
-    // Native vector SVG viewBox zoom -> 100% Retina sharp at every zoom level, zero raster blur!
+    // zoom feito diretamente no viewbox do svg para nao perder nitidez
     dom.portugalSvg.setAttribute('viewBox', `${vx.toFixed(2)} ${vy.toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`);
 
     updatePinPositionsAndLabels(vx, vy, scale);
@@ -620,7 +614,7 @@ function createFluidMapCamera() {
   const ro = new ResizeObserver(() => resize());
   ro.observe(dom.mapViewport);
 
-  // Instant cursor-anchored wheel & trackpad zoom
+  // zoom com roda do rato ou trackpad centrado no cursor
   dom.mapViewport.addEventListener(
     'wheel',
     (e) => {
@@ -631,7 +625,7 @@ function createFluidMapCamera() {
     { passive: false }
   );
 
-  // Double-click zooms straight onto cursor
+  // duplo clique faz zoom no ponto onde se clicou (ou faz reset)
   dom.mapViewport.addEventListener('dblclick', (e) => {
     if (e.target.closest('button, a')) return;
     if (cam.tz >= 2.4) {
@@ -641,14 +635,14 @@ function createFluidMapCamera() {
     }
   });
 
-  // Pointer Events: Smooth drag pan with inertia + 2-finger pinch zoom
+  // eventos de pointer para arrastar o mapa com inercia e pinch zoom com 2 dedos
   let lastClientX = 0;
   let lastClientY = 0;
 
   dom.mapViewport.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     if (e.target.closest('button.map-pin')) return;
-    // Allow smooth 1-finger vertical page scrolling on mobile when map is at 1.0x zoom
+    // no telemovel a 1.0x deixar o scroll vertical da pagina funcionar normalmente
     if (e.pointerType === 'touch' && cam.tz <= 1.02 && cam.pointers.size === 0) return;
 
     cam.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -773,12 +767,10 @@ function createFluidMapCamera() {
   };
 }
 
-// ============================================================================
-// 4. RENDER EXACT PORTUGAL + MADEIRA + AÇORES VECTOR GEOMETRY & EXACT PINS
-// ============================================================================
+// 4. desenhar geometria do mapa de portugal, madeira e acores e criar pins
 
 function renderMapGeometry() {
-  // Ultra-fast solid vector pop-shadow (replaces slow feDropShadow SVG filter!)
+  // sombra vetorial simples (mais leve do que usar filtro de sombra no svg)
   const shadowGroup = createSvgEl('g', {
     class: 'land-vector-shadow',
     transform: 'translate(6 8)',
@@ -789,14 +781,14 @@ function renderMapGeometry() {
   }
   dom.mainlandLayer.appendChild(shadowGroup);
 
-  // Bold seamless exterior coastline underlay
+  // contorno exterior continuo do continente
   const underlayGroup = createSvgEl('g', { class: 'mainland-coast-underlay', 'aria-hidden': 'true' });
   for (const dist of PORTUGAL_DISTRICTS) {
     underlayGroup.appendChild(createSvgEl('path', { d: dist.d }));
   }
   dom.mainlandLayer.appendChild(underlayGroup);
 
-  // 18 Mainland Districts on top with crisp solid fill & subtle internal borders
+  // 18 distritos de portugal continental por cima do contorno
   const mainlandFrag = document.createDocumentFragment();
   for (const dist of PORTUGAL_DISTRICTS) {
     const path = createSvgEl('path', {
@@ -815,7 +807,7 @@ function renderMapGeometry() {
   }
   dom.mainlandLayer.appendChild(mainlandFrag);
 
-  // Madeira Archipelago (fast vector offset shadow + island path)
+  // arquipelago da madeira
   if (MADEIRA_PATH) {
     const madShadow = createSvgEl('g', { class: 'land-vector-shadow', transform: 'translate(4 5)', 'aria-hidden': 'true' });
     madShadow.appendChild(createSvgEl('path', { d: MADEIRA_PATH }));
@@ -828,7 +820,7 @@ function renderMapGeometry() {
     );
   }
 
-  // Azores Archipelago (fast vector offset shadow + all 9 islands)
+  // arquipelago dos acores (9 ilhas)
   const azShadow = createSvgEl('g', { class: 'land-vector-shadow', transform: 'translate(3 4)', 'aria-hidden': 'true' });
   const azFrag = document.createDocumentFragment();
   for (const island of AZORES_ISLANDS) {
@@ -913,7 +905,7 @@ function renderMapPins() {
         ? `<span class="pin-count" aria-hidden="true">${city.sessions.length}</span>`
         : '';
 
-    // Exact 1:1 mathematically centered inline SVGs matching the Map Legend!
+    // icones svg centrados iguais aos da legenda do mapa
     const pinIconSvg = city.featured
       ? '<svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M8 1.4l1.95 4.02 4.43.62-3.22 3.12.78 4.41L8 11.46l-3.94 2.11.78-4.41L1.62 6.04l4.43-.62L8 1.4z"/></svg>'
       : status === 'soldout'
@@ -943,10 +935,10 @@ function renderMapPins() {
 
     pinsFrag.appendChild(btn);
 
-    // Priority order for collision-free labels: Arenas (3) > Islands (2.5) > Available (2) > Soldout (1)
+    // prioridade das etiquetas quando ha colisao: arenas > ilhas > disponiveis > esgotados
     const isIsland = city.region === 'madeira' || city.region === 'azores';
     const priority = city.featured ? 3 : isIsland ? 2.5 : status === 'available' ? 2 : 1;
-    // Fast accurate pixel width estimate for Barlow Condensed 0.76rem uppercase
+    // estimativa rapida da largura da etiqueta em pixeis
     const estWidth = Math.max(42, Math.ceil(city.posterName.length * 6.4 + 14));
 
     mapPinRecords.push({
@@ -961,16 +953,14 @@ function renderMapPins() {
     });
   }
 
-  // Sort records by priority descending so Arenas & Available cities always win label space first
+  // ordenar por prioridade para arenas e datas disponiveis ganharem espaco primeiro
   mapPinRecords.sort((a, b) => b.priority - a.priority);
 
   dom.pinsLayer.appendChild(pinsFrag);
   dom.intlList.appendChild(intlFrag);
 }
 
-// ============================================================================
-// 5. FILTERING, SEARCH & SYNCHRONIZED POSTER LIST
-// ============================================================================
+// 5. filtros, pesquisa e lista lateral de datas
 
 function sessionMatchesFilter(city, session, filter) {
   switch (filter) {
@@ -1102,11 +1092,9 @@ function setHighlightedCity(cityId) {
   }
 }
 
-// ============================================================================
-// 6. NATIVE <dialog> WITH LIVE PLATFORM SEAT COUNTS & OFFICIAL SALE LINKS
-// ============================================================================
+// 6. modal da cidade e sincronizacao de lugares disponiveis
 
-const AUTO_REFRESH_MS = 5 * 60 * 1000; // Automatic background refresh every 5 minutes
+const AUTO_REFRESH_MS = 5 * 60 * 1000; // intervalo de 5 min para atualizar disponibilidade
 const liveCityCache = new Map();
 let activeDialogCityId = null;
 let dialogRequestSeq = 0;
@@ -1224,7 +1212,7 @@ function renderDialogSessions(city, livePayload = null, { loading = false } = {}
   }
   dom.dialogSessionsList.appendChild(frag);
 
-  // Update main CTA button according to effective (possibly live-updated) status
+  // atualizar o botao principal da modal consoante o estado atual da cidade
   const primarySession = getPrimaryTicketSession(city);
   const allSoldOut = city.sessions.every((s) => s.status === 'soldout');
 
@@ -1258,7 +1246,7 @@ function syncLiveAvailabilityToCity(city, livePayload) {
 
   if (!changed) return;
 
-  // Sync updated status to map pin icon/classes, Europa card, filter counts, and poster list
+  // propagar mudancas de estado para o pin, card da europa, contadores e lista lateral
   const newCityStatus = getCityStatus(city);
   const pinRec = mapPinRecords.find((r) => r.city.id === city.id);
   if (pinRec) {
@@ -1375,7 +1363,7 @@ async function loadLiveAvailabilityForCity(city, { force = false } = {}) {
 
     if (!payload) throw new Error('Unavailable');
 
-    // Ignore stale response if user switched to another city
+    // ignorar resposta atrasada se o utilizador ja mudou de cidade
     if (reqId !== dialogRequestSeq || activeDialogCityId !== city.id) return;
 
     renderDialogSessions(city, payload, { loading: false });
@@ -1396,7 +1384,7 @@ async function loadLiveAvailabilityForCity(city, { force = false } = {}) {
   }
 }
 
-// Background 5-minute auto-sync across all cities so sold-out states update automatically
+// sincronizacao automatica de 5 em 5 min para atualizar estados esgotados em background
 async function syncAllCitiesInBackground() {
   try {
     const snap = await fetchLiveAvailabilitySnapshot();
@@ -1404,7 +1392,7 @@ async function syncAllCitiesInBackground() {
 
     applyAvailabilitySnapshot(snap);
 
-    // If a dialog is currently open, refresh its contents automatically too
+    // se houver uma modal aberta, atualizar logo o conteudo dela tambem
     if (dom.dialog.open && activeDialogCityId) {
       const activeCity = cityById.get(activeDialogCityId);
       const entry = liveCityCache.get(activeDialogCityId);
@@ -1413,7 +1401,7 @@ async function syncAllCitiesInBackground() {
       }
     }
   } catch {
-    // Silent fallback when offline
+    // se estiver sem net fica com os dados base sem dar erro
   }
 }
 
@@ -1473,9 +1461,7 @@ function initDialogFallbacks() {
   }
 }
 
-// ============================================================================
-// 7. EVENT WIRING & BOOT
-// ============================================================================
+// 7. listeners iniciais e arranque da app
 
 function initNavigation() {
   document.addEventListener('click', (e) => {

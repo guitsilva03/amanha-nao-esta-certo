@@ -4,7 +4,7 @@ on:
   push:
     branches: ["main"]
   schedule:
-    # Refresh live ticket availability & redeploy automatically
+    # atualizar lugares disponiveis e voltar a fazer deploy automaticamente
     - cron: "*/5 * * * *"
   workflow_dispatch:
 

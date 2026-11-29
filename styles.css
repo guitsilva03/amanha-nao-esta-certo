@@ -1307,28 +1307,25 @@ main {
   block-size: 100%;
   min-inline-size: 0;
   min-block-size: 62px;
-  padding: 9px 11px;
+  padding: 9px 10px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   justify-content: space-between;
   gap: 6px;
-  background: var(--cream);
-  border: 2px solid var(--ink);
-  border-radius: 11px;
-  box-shadow: 2px 2px 0 var(--ink);
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 10px;
   color: var(--ink);
   cursor: pointer;
   text-align: left;
-  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
 }
 
 .intl-pin-btn:hover,
 .intl-pin-btn.is-highlighted {
-  background: var(--sticker-yellow);
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.66);
   border-color: var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .intl-pin-btn.is-dimmed {
@@ -1350,9 +1347,9 @@ main {
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--font-poster);
-  font-size: clamp(0.96rem, 1.85cqi, 1.14rem);
+  font-size: clamp(0.98rem, 1.85cqi, 1.18rem);
   font-weight: 800;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   line-height: 1.05;
   color: var(--ink);
 }
@@ -1360,10 +1357,10 @@ main {
 .intl-country {
   flex-shrink: 0;
   font-family: var(--font-poster);
-  font-size: 0.84rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(17, 17, 17, 0.65);
 }
 
 .intl-bottom-line {
@@ -1373,9 +1370,9 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  color: var(--ink-soft);
+  color: rgba(17, 17, 17, 0.78);
 }
 
 .intl-date {
@@ -1388,14 +1385,14 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  block-size: 20px;
-  padding-inline: 6px;
-  border: 1.5px solid var(--ink);
-  border-radius: 5px;
+  block-size: 22px;
+  padding-inline: 7px;
+  border: 2px solid var(--ink);
   font-family: var(--font-poster);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
   flex-shrink: 0;
@@ -1404,23 +1401,13 @@ main {
 .intl-buy-tag {
   background: var(--sticker-yellow);
   color: var(--ink);
-  transition: background-color 0.14s ease, color 0.14s ease;
-}
-
-.intl-pin-btn:hover .intl-buy-tag,
-.intl-pin-btn.is-highlighted .intl-buy-tag {
-  background: var(--ink);
-  color: var(--sticker-yellow);
-}
-
-.intl-pin-btn:hover .intl-bottom-line,
-.intl-pin-btn.is-highlighted .intl-bottom-line {
-  color: var(--ink);
+  border-radius: 6px;
 }
 
 .intl-soldout-tag {
   background: transparent;
   color: var(--ink);
+  border-radius: 0;
 }
 
 /* lista lateral de todas as datas */

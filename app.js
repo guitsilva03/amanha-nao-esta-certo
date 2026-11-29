@@ -865,7 +865,7 @@ function renderMapPins() {
       const statusChip =
         status === 'soldout'
           ? '<span class="intl-soldout-tag">ESGOTADO</span>'
-          : '<span class="intl-buy-tag">Bilhetes ↗</span>';
+          : '<span class="intl-buy-tag">BILHETES</span>';
 
       btn.innerHTML = `
         <span class="intl-top-line">
@@ -1273,7 +1273,7 @@ function syncLiveAvailabilityToCity(city, livePayload) {
         oldTag.outerHTML =
           newCityStatus === 'soldout'
             ? '<span class="intl-soldout-tag">ESGOTADO</span>'
-            : '<span class="intl-buy-tag">Bilhetes ↗</span>';
+            : '<span class="intl-buy-tag">BILHETES</span>';
       }
     }
   }

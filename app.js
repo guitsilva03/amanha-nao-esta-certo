@@ -1079,7 +1079,7 @@ function renderFilteredTour({ silent = false } = {}) {
       if (coord && mapCamera) {
         mapCamera.flyTo(coord.x, coord.y, 2.35);
       }
-      openCityDialog(city.id);
+      openCityDialog(city.id, session.id);
     });
     btn.addEventListener('pointerenter', () => setHighlightedCity(city.id));
     btn.addEventListener('pointerleave', () => setHighlightedCity(null));
@@ -1134,6 +1134,7 @@ function setHighlightedCity(cityId) {
 const AUTO_REFRESH_MS = 5 * 60 * 1000; // intervalo de 5 min para atualizar disponibilidade
 const liveCityCache = new Map();
 let activeDialogCityId = null;
+let activeDialogSessionId = null;
 let dialogRequestSeq = 0;
 
 function escapeHtml(str) {
@@ -1200,6 +1201,10 @@ function buildZonesHtml(liveInfo) {
 
 function renderDialogSessions(city, livePayload = null, { loading = false } = {}) {
   const liveBySessionId = new Map((livePayload?.sessions || []).map((s) => [s.sessionId, s]));
+  const hasMultipleSessions = city.sessions.length > 1;
+  const selectedSession =
+    city.sessions.find((s) => s.id === activeDialogSessionId) || getPrimaryTicketSession(city);
+  activeDialogSessionId = selectedSession?.id || null;
 
   dom.dialogSessionsList.innerHTML = '';
   const frag = document.createDocumentFragment();
@@ -1208,15 +1213,10 @@ function renderDialogSessions(city, livePayload = null, { loading = false } = {}
     const liveInfo = loading ? null : liveBySessionId.get(session.id) || null;
     const effectiveStatus = liveInfo?.status || session.status;
     const isSoldOut = effectiveStatus === 'soldout';
+    const isSelected = hasMultipleSessions && selectedSession?.id === session.id;
 
     const li = document.createElement('li');
-    li.className = `dialog-session-row${isSoldOut ? ' is-soldout' : ''}`;
-
-    const actionLabel = isSoldOut ? 'Esgotado ↗' : `${session.platform} ↗`;
-    const dateWithTime = session.time ? `${session.fullDate} às ${session.time}` : session.fullDate;
-    const accessibleLabel = isSoldOut
-      ? `Ver sessão esgotada de ${city.name} (${dateWithTime}) em ${session.platform}`
-      : `Comprar bilhetes para ${city.name} (${dateWithTime}) em ${session.platform}`;
+    li.className = `dialog-session-row${isSoldOut ? ' is-soldout' : ''}${hasMultipleSessions ? ' is-selectable' : ''}${isSelected ? ' is-selected' : ''}`;
 
     const priceHtml = liveInfo?.priceRange
       ? `<span class="price-pill">${escapeHtml(liveInfo.priceRange)}</span>`
@@ -1227,6 +1227,9 @@ function renderDialogSessions(city, livePayload = null, { loading = false } = {}
     const timePillHtml = session.time
       ? `<span class="dialog-session-time">${escapeHtml(session.time)}</span>`
       : '';
+    const selectedTagHtml = hasMultipleSessions
+      ? `<span class="session-select-tag${isSelected ? ' is-active' : ''}" aria-hidden="true">${isSelected ? 'Selecionada' : 'Escolher'}</span>`
+      : '';
 
     li.innerHTML = `
       <div class="dialog-session-top">
@@ -1234,13 +1237,7 @@ function renderDialogSessions(city, livePayload = null, { loading = false } = {}
           <span class="dialog-session-date">${escapeHtml(session.fullDate)}${timePillHtml}</span>
           <span class="dialog-session-platform">Bilheteira oficial: ${escapeHtml(session.platform)}</span>
         </div>
-        <a
-          href="${escapeHtml(session.url)}"
-          class="session-buy-link${isSoldOut ? ' is-soldout-link' : ''}"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="${escapeHtml(accessibleLabel)}"
-        >${escapeHtml(actionLabel)}</a>
+        ${selectedTagHtml}
       </div>
       <div class="session-live-summary">
         ${buildSeatBadgeHtml(liveInfo, session.status)}
@@ -1249,25 +1246,53 @@ function renderDialogSessions(city, livePayload = null, { loading = false } = {}
       ${zonesHtml}
       ${noteHtml}
     `;
+
+    // quando ha varias sessoes, clicar no cartao escolhe qual delas abre no botao principal de baixo
+    if (hasMultipleSessions) {
+      const dateWithTime = session.time ? `${session.fullDate} às ${session.time}` : session.fullDate;
+      li.setAttribute('role', 'button');
+      li.setAttribute('tabindex', '0');
+      li.setAttribute('aria-pressed', String(isSelected));
+      li.setAttribute('aria-label', `Selecionar sessão de ${dateWithTime}`);
+      const selectThis = () => {
+        if (activeDialogSessionId === session.id) return;
+        activeDialogSessionId = session.id;
+        renderDialogSessions(city, livePayload, { loading });
+      };
+      li.addEventListener('click', selectThis);
+      li.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectThis();
+        }
+      });
+    }
+
     frag.appendChild(li);
   }
   dom.dialogSessionsList.appendChild(frag);
 
-  // atualizar o botao principal da modal consoante o estado atual da cidade
-  const primarySession = getPrimaryTicketSession(city);
-  const allSoldOut = city.sessions.every((s) => s.status === 'soldout');
+  // atualizar o unico botao principal de baixo consoante a sessao selecionada
+  const targetSession = selectedSession || getPrimaryTicketSession(city);
+  const targetLive = loading ? null : liveBySessionId.get(targetSession.id) || null;
+  const targetSoldOut = (targetLive?.status || targetSession.status) === 'soldout';
+  const sessionSuffix = hasMultipleSessions
+    ? ` (${targetSession.posterDate}${targetSession.time ? ` - ${targetSession.time}` : ''})`
+    : '';
 
-  dom.dialogTicketlineLink.href = primarySession.url;
-  dom.dialogTicketlineLink.classList.toggle('is-soldout-cta', allSoldOut);
+  dom.dialogTicketlineLink.href = targetSession.url;
+  dom.dialogTicketlineLink.classList.toggle('is-soldout-cta', targetSoldOut);
 
-  if (allSoldOut) {
-    dom.dialogTicketlineLabel.textContent = `VER PÁGINA OFICIAL (${primarySession.platform.toUpperCase()})`;
+  if (targetSoldOut) {
+    dom.dialogTicketlineLabel.textContent = `VER PÁGINA OFICIAL${sessionSuffix} — ${targetSession.platform.toUpperCase()}`;
     dom.dialogTicketlineNote.textContent =
-      'Todas as sessões nesta cidade estão esgotadas — podes verificar a página oficial para eventuais novas vagas.';
+      city.sessions.every((s) => s.status === 'soldout')
+        ? 'Todas as sessões nesta cidade estão esgotadas — podes verificar a página oficial para eventuais novas vagas.'
+        : 'Esta sessão está esgotada — seleciona outra data acima ou verifica a página oficial.';
   } else {
-    dom.dialogTicketlineLabel.textContent = `COMPRAR BILHETES — ${primarySession.platform.toUpperCase()}`;
+    dom.dialogTicketlineLabel.textContent = `COMPRAR BILHETES${sessionSuffix} — ${targetSession.platform.toUpperCase()}`;
     dom.dialogTicketlineNote.textContent =
-      `Redirecionamento direto para o link oficial de venda (${primarySession.platform}) para ${city.name}.`;
+      `Redirecionamento direto para o link oficial de venda (${targetSession.platform}) para ${city.name}.`;
   }
 }
 
@@ -1466,11 +1491,16 @@ function initAutoAvailabilitySync() {
   });
 }
 
-function openCityDialog(cityId) {
+function openCityDialog(cityId, preferredSessionId = null) {
   const city = cityById.get(cityId);
   if (!city) return;
 
   activeDialogCityId = cityId;
+  activeDialogSessionId =
+    (preferredSessionId && city.sessions.some((s) => s.id === preferredSessionId) ? preferredSessionId : null) ||
+    getPrimaryTicketSession(city)?.id ||
+    city.sessions[0]?.id ||
+    null;
 
   const regionText =
     city.region === 'mainland'
@@ -1496,6 +1526,7 @@ function initDialogFallbacks() {
   dom.dialog.addEventListener('close', () => {
     dom.dialog.returnValue = '';
     activeDialogCityId = null;
+    activeDialogSessionId = null;
   });
 
   if (!('closedBy' in HTMLDialogElement.prototype)) {

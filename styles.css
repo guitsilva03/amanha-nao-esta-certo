@@ -1832,6 +1832,25 @@ dialog[open]::backdrop {
   background: var(--cream-dark);
 }
 
+.dialog-session-row.is-selectable {
+  cursor: pointer;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.dialog-session-row.is-selectable:hover {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.dialog-session-row.is-selected {
+  box-shadow: 4px 4px 0 var(--ink);
+  border-color: var(--ink);
+  background: #FFFDF2;
+}
+
+.dialog-session-row.is-soldout.is-selected {
+  background: var(--cream-dark);
+}
+
 .dialog-session-top {
   display: flex;
   flex-wrap: wrap;
@@ -1979,34 +1998,25 @@ dialog[open]::backdrop {
   line-height: 1.3;
 }
 
-.session-buy-link {
+.session-select-tag {
   flex-shrink: 0;
-  min-block-size: 34px;
-  padding: 5px 12px;
-  border-radius: 9px;
-  border: 2px solid var(--ink);
-  background: var(--poster-lime);
-  color: var(--ink);
-  text-decoration: none;
+  padding: 2px 9px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(17, 17, 17, 0.35);
+  background: var(--cream);
+  color: var(--muted);
   font-family: var(--font-poster);
-  font-size: 0.96rem;
+  font-size: 0.86rem;
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: background-color 0.14s ease, color 0.14s ease;
+  line-height: 1.25;
 }
 
-.session-buy-link:hover {
+.session-select-tag.is-active {
+  border-color: var(--ink);
   background: var(--ink);
   color: var(--sticker-yellow);
-}
-
-.session-buy-link.is-soldout-link {
-  background: transparent;
-  color: var(--ink-soft);
 }
 
 .dialog-actions {
@@ -2152,8 +2162,7 @@ dialog[open]::backdrop {
   .nav-link,
   .filter-pill,
   .zoom-btn,
-  .dialog-close-btn,
-  .session-buy-link {
+  .dialog-close-btn {
     min-block-size: 44px;
   }
 

@@ -2133,7 +2133,7 @@ dialog[open]::backdrop {
 }
 
 .footer-nav a:hover {
-  color: var(--poster-lime);
+  color: var(--sticker-yellow);
 }
 
 /* media queries para tablet, telemovel e ecras tateis */

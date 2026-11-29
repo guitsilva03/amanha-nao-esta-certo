@@ -499,6 +499,7 @@ function createFluidMapCamera() {
     if (dom.zoomReadout) {
       dom.zoomReadout.textContent = `${cam.zoom.toFixed(1)}×`;
     }
+    dom.mapViewport.classList.toggle('is-zoomed', cam.tz > 1.02 || cam.zoom > 1.02);
   }
 
   function tick(now) {
@@ -647,6 +648,8 @@ function createFluidMapCamera() {
   dom.mapViewport.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     if (e.target.closest('button.map-pin')) return;
+    // Allow smooth 1-finger vertical page scrolling on mobile when map is at 1.0x zoom
+    if (e.pointerType === 'touch' && cam.tz <= 1.02 && cam.pointers.size === 0) return;
 
     cam.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     dom.mapViewport.setPointerCapture(e.pointerId);

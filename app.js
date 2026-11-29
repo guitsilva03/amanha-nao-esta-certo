@@ -1293,6 +1293,9 @@ function syncLiveAvailabilityToCity(city, livePayload) {
   if (pinRec) {
     pinRec.el.classList.remove('status-available', 'status-soldout');
     pinRec.el.classList.add(`status-${newCityStatus}`);
+    const isIsland = city.region === 'madeira' || city.region === 'azores';
+    pinRec.priority = city.featured ? 3 : isIsland ? 2.5 : newCityStatus === 'available' ? 2 : 1;
+    mapPinRecords.sort((a, b) => b.priority - a.priority);
     const body = pinRec.el.querySelector('.pin-body');
     if (body && !city.featured) {
       const countChip = body.querySelector('.pin-count');
@@ -1425,12 +1428,15 @@ async function loadLiveAvailabilityForCity(city, { force = false } = {}) {
   }
 }
 
-// sincronizacao automatica de 5 em 5 min para atualizar estados esgotados em background
+let lastBackgroundSyncAt = 0;
+
+// sincronizacao automatica de 5 em 5 min (e ao voltar ao separador) para atualizar estados esgotados em background
 async function syncAllCitiesInBackground() {
   try {
     const snap = await fetchLiveAvailabilitySnapshot();
     if (!snap?.cities) return;
 
+    lastBackgroundSyncAt = Date.now();
     applyAvailabilitySnapshot(snap);
 
     // se houver uma modal aberta, atualizar logo o conteudo dela tambem
@@ -1451,6 +1457,13 @@ function initAutoAvailabilitySync() {
   setInterval(() => {
     syncAllCitiesInBackground();
   }, AUTO_REFRESH_MS);
+
+  // no telemovel o setinterval pausa em segundo plano, por isso revalida ao voltar a pagina
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastBackgroundSyncAt >= 60_000) {
+      syncAllCitiesInBackground();
+    }
+  });
 }
 
 function openCityDialog(cityId) {

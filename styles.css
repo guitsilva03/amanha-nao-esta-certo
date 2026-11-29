@@ -2089,11 +2089,21 @@ dialog[open]::backdrop {
   gap: 12px;
 }
 
-.bridgetown-logo-img {
-  width: clamp(160px, 20vw, 204px);
-  height: auto;
-  display: block;
-  margin: 0;
+.bridgetown-logo-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: clamp(160px, 20vw, 204px);
+  min-block-size: 42px;
+  padding: 6px 16px;
+  border: 2px dashed rgba(255, 255, 255, 0.45);
+  border-radius: 10px;
+  font-family: var(--font-poster);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .footer-credit {
